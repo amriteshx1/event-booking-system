@@ -3,7 +3,11 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import type { Database } from '@event-booking/db';
 import { AppError } from './errors/app-error.js';
+import { createAuthMiddleware } from './middleware/auth.middleware.js';
 import { errorMiddleware } from './middleware/error.middleware.js';
+import { AuthController } from './modules/auth/auth.controller.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { AuthService } from './modules/auth/auth.service.js';
 
 export interface AppDependencies {
   db: Database;
@@ -27,6 +31,15 @@ export function createApp(deps: AppDependencies): Express {
   app.get('/api/health', (_req, res) => {
     res.status(200).json({ status: 'ok' });
   });
+
+  const { requireAuth } = createAuthMiddleware(deps.jwtSecret);
+  const authService = new AuthService(
+    deps.db,
+    deps.jwtSecret,
+    deps.jwtExpiresIn
+  );
+  const authController = new AuthController(authService);
+  app.use('/api/auth', createAuthRouter(authController, requireAuth));
 
   app.use((_req, _res, next) => {
     next(AppError.notFound('Endpoint not found.', 'ROUTE_NOT_FOUND'));
