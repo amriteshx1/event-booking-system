@@ -1,8 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { AuthProvider } from '@/context/AuthContext';
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { AUTH_TOKEN_KEY } from '@/lib/api';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
 
@@ -92,6 +93,51 @@ describe('Auth Pages', () => {
     await waitFor(() => {
       expect(screen.getByText('Events Home')).toBeInTheDocument();
     });
+    vi.unstubAllGlobals();
+  });
+
+  it('clears expired/invalid JWT on boot and redirects protected route to /login', async () => {
+    window.localStorage.setItem(AUTH_TOKEN_KEY, 'expired.invalid.jwt');
+
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          error: {
+            code: 'UNAUTHORIZED',
+            message: 'Invalid or expired authentication token.',
+          },
+        }),
+        { status: 401, headers: { 'Content-Type': 'application/json' } }
+      )
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    function ProtectedProbe() {
+      const { user, isLoading } = useAuth();
+      if (isLoading) return <div>Checking session...</div>;
+      if (!user) return <Navigate to="/login" replace />;
+      return <div>Protected Content</div>;
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/" element={<ProtectedProbe />} />
+            <Route path="/login" element={<LoginPage />} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole('heading', { name: /sign in/i })
+    ).toBeInTheDocument();
+    expect(window.localStorage.getItem(AUTH_TOKEN_KEY)).toBeNull();
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/auth/me',
+      expect.objectContaining({ method: 'GET' })
+    );
     vi.unstubAllGlobals();
   });
 });
