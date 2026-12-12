@@ -1,0 +1,135 @@
+import {
+  CalendarDays,
+  LogOut,
+  ShieldCheck,
+  Ticket,
+  TicketCheck,
+} from 'lucide-react';
+import * as React from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/context/AuthContext';
+import { cn } from '@/lib/utils';
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    toast.success('Signed out');
+    navigate('/login', { replace: true });
+  }
+
+  const navItems = [
+    { to: '/', label: 'Upcoming Events', icon: CalendarDays, end: true },
+    { to: '/bookings', label: 'My Bookings', icon: TicketCheck, end: false },
+    ...(user?.role === 'ADMIN'
+      ? [{ to: '/admin', label: 'Admin Studio', icon: ShieldCheck, end: false }]
+      : []),
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#F8F7F4] text-[#141413]">
+      <header className="sticky top-0 z-40 border-b border-[#E5E1D8] bg-[#F8F7F4]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-7">
+            <NavLink
+              to="/"
+              className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] rounded-lg"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#D94826] text-white">
+                <Ticket className="h-4 w-4" />
+              </span>
+              <span className="text-base font-extrabold tracking-tight">
+                StagePass
+              </span>
+            </NavLink>
+
+            <nav
+              aria-label="Primary navigation"
+              className="hidden items-center gap-1 md:flex"
+            >
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      cn(
+                        'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                        isActive
+                          ? 'bg-[#141413] text-white'
+                          : 'text-[#615F59] hover:bg-[#EFECE5] hover:text-[#141413]'
+                      )
+                    }
+                  >
+                    <Icon className="h-4 w-4" />
+                    {item.label}
+                  </NavLink>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {user && (
+              <div className="hidden items-center gap-2 text-right sm:flex">
+                <span className="text-sm font-semibold text-[#141413]">
+                  {user.name}
+                </span>
+                {user.role === 'ADMIN' && (
+                  <Badge variant="accent">Admin</Badge>
+                )}
+              </div>
+            )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleLogout}
+              aria-label="Sign out"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign out</span>
+            </Button>
+          </div>
+        </div>
+
+        <nav
+          aria-label="Mobile navigation"
+          className="flex items-center gap-1 overflow-x-auto border-t border-[#E5E1D8] px-4 py-2 md:hidden"
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  cn(
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+                    isActive
+                      ? 'bg-[#141413] text-white'
+                      : 'text-[#615F59] hover:bg-[#EFECE5] hover:text-[#141413]'
+                  )
+                }
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {item.label}
+              </NavLink>
+            );
+          })}
+        </nav>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        {children}
+      </main>
+    </div>
+  );
+}
