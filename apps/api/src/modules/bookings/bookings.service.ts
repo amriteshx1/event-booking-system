@@ -164,4 +164,82 @@ export class BookingsService {
       },
     }));
   }
+
+  async cancelBooking(
+    userId: string,
+    bookingId: string
+  ): Promise<BookingMutationResult> {
+    return this.db.transaction(async (tx) => {
+      const [booking] = await tx
+        .select()
+        .from(bookings)
+        .where(eq(bookings.id, bookingId))
+        .for('update');
+
+      if (!booking) {
+        throw AppError.notFound('Booking not found.', 'BOOKING_NOT_FOUND');
+      }
+
+      if (booking.userId !== userId) {
+        throw AppError.forbidden(
+          'Only the user who made this booking can cancel it.'
+        );
+      }
+
+      if (booking.status === 'cancelled') {
+        throw AppError.conflict(
+          'This booking has already been cancelled.',
+          'BOOKING_ALREADY_CANCELLED'
+        );
+      }
+
+      const [event] = await tx
+        .select()
+        .from(events)
+        .where(eq(events.id, booking.eventId))
+        .for('update');
+
+      if (!event) {
+        throw AppError.notFound('Event not found.', 'EVENT_NOT_FOUND');
+      }
+
+      const now = new Date();
+      if (event.dateTime.getTime() <= now.getTime()) {
+        throw AppError.conflict(
+          'Cannot cancel a booking after the event has started.',
+          'EVENT_ALREADY_STARTED'
+        );
+      }
+
+      const [updatedBooking] = await tx
+        .update(bookings)
+        .set({
+          status: 'cancelled',
+          cancelledAt: now,
+        })
+        .where(eq(bookings.id, bookingId))
+        .returning();
+
+      const [updatedEvent] = await tx
+        .update(events)
+        .set({
+          seatsAvailable: event.seatsAvailable + booking.tickets,
+          updatedAt: now,
+        })
+        .where(eq(events.id, event.id))
+        .returning();
+
+      if (!updatedBooking || !updatedEvent) {
+        throw new Error('Failed to cancel booking.');
+      }
+
+      return {
+        booking: serializeBooking(updatedBooking),
+        event: {
+          id: updatedEvent.id,
+          seatsAvailable: updatedEvent.seatsAvailable,
+        },
+      };
+    });
+  }
 }

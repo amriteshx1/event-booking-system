@@ -27,4 +27,13 @@ export class BookingsController {
     const bookings = await this.bookingsService.getUserBookings(req.user.id);
     res.status(200).json({ bookings });
   };
+
+  cancel = async (req: Request, res: Response): Promise<void> => {
+    if (!req.user) {
+      throw AppError.unauthorized();
+    }
+    const { id } = res.locals.validatedParams as { id: string };
+    const result = await this.bookingsService.cancelBooking(req.user.id, id);
+    res.status(200).json(result);
+  };
 }
