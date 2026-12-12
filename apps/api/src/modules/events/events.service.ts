@@ -39,19 +39,43 @@ export function serializeEvent(event: Event): SerializedEvent {
 export class EventsService {
   constructor(private readonly db: Database) {}
 
-  async createEvent(input: CreateEventInput): Promise<SerializedEvent> {
-    const existing = await this.db
+  private async assertUniqueEventCode(
+    eventCode: string,
+    excludeEventId?: string
+  ): Promise<void> {
+    const codeMatch = sql`lower(${events.eventCode}) = ${eventCode.toLowerCase()}`;
+    const condition = excludeEventId
+      ? and(codeMatch, ne(events.id, excludeEventId))
+      : codeMatch;
+
+    const duplicate = await this.db
       .select({ id: events.id })
       .from(events)
-      .where(sql`lower(${events.eventCode}) = ${input.eventCode.toLowerCase()}`)
+      .where(condition)
       .limit(1);
 
-    if (existing.length > 0) {
+    if (duplicate.length > 0) {
       throw AppError.conflict(
-        `An event with code "${input.eventCode}" already exists.`,
+        `An event with code "${eventCode}" already exists.`,
         'DUPLICATE_EVENT_CODE'
       );
     }
+  }
+
+  private async assertEventExists(eventId: string): Promise<void> {
+    const existing = await this.db
+      .select({ id: events.id })
+      .from(events)
+      .where(eq(events.id, eventId))
+      .limit(1);
+
+    if (existing.length === 0) {
+      throw AppError.notFound('Event not found.', 'EVENT_NOT_FOUND');
+    }
+  }
+
+  async createEvent(input: CreateEventInput): Promise<SerializedEvent> {
+    await this.assertUniqueEventCode(input.eventCode);
 
     const [created] = await this.db
       .insert(events)
@@ -128,34 +152,10 @@ export class EventsService {
     eventId: string,
     input: UpdateEventInput
   ): Promise<SerializedEvent> {
-    const [existing] = await this.db
-      .select()
-      .from(events)
-      .where(eq(events.id, eventId))
-      .limit(1);
-
-    if (!existing) {
-      throw AppError.notFound('Event not found.', 'EVENT_NOT_FOUND');
-    }
+    await this.assertEventExists(eventId);
 
     if (input.eventCode !== undefined) {
-      const duplicate = await this.db
-        .select({ id: events.id })
-        .from(events)
-        .where(
-          and(
-            sql`lower(${events.eventCode}) = ${input.eventCode.toLowerCase()}`,
-            ne(events.id, eventId)
-          )
-        )
-        .limit(1);
-
-      if (duplicate.length > 0) {
-        throw AppError.conflict(
-          `An event with code "${input.eventCode}" already exists.`,
-          'DUPLICATE_EVENT_CODE'
-        );
-      }
+      await this.assertUniqueEventCode(input.eventCode, eventId);
     }
 
     const updateValues: Partial<typeof events.$inferInsert> = {
@@ -184,15 +184,7 @@ export class EventsService {
   }
 
   async deleteEvent(eventId: string): Promise<void> {
-    const [existing] = await this.db
-      .select({ id: events.id })
-      .from(events)
-      .where(eq(events.id, eventId))
-      .limit(1);
-
-    if (!existing) {
-      throw AppError.notFound('Event not found.', 'EVENT_NOT_FOUND');
-    }
+    await this.assertEventExists(eventId);
 
     const existingBooking = await this.db
       .select({ id: bookings.id })
