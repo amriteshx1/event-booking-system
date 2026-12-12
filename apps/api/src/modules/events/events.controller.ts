@@ -1,5 +1,10 @@
 import type { Request, Response } from 'express';
-import type { CreateEventInput, SearchEventsQuery } from './events.schema.js';
+import type {
+  AddSeatsInput,
+  CreateEventInput,
+  SearchEventsQuery,
+  UpdateEventInput,
+} from './events.schema.js';
 import type { EventsService } from './events.service.js';
 
 export class EventsController {
@@ -23,5 +28,27 @@ export class EventsController {
     const query = res.locals.validatedQuery as SearchEventsQuery;
     const events = await this.eventsService.searchEvents(query);
     res.status(200).json({ events });
+  };
+
+  update = async (req: Request, res: Response): Promise<void> => {
+    const { id } = res.locals.validatedParams as { id: string };
+    const event = await this.eventsService.updateEvent(
+      id,
+      req.body as UpdateEventInput
+    );
+    res.status(200).json({ event });
+  };
+
+  remove = async (_req: Request, res: Response): Promise<void> => {
+    const { id } = res.locals.validatedParams as { id: string };
+    await this.eventsService.deleteEvent(id);
+    res.status(200).json({ message: 'Event deleted successfully.' });
+  };
+
+  addSeats = async (req: Request, res: Response): Promise<void> => {
+    const { id } = res.locals.validatedParams as { id: string };
+    const { seats } = req.body as AddSeatsInput;
+    const event = await this.eventsService.addSeats(id, seats);
+    res.status(200).json({ event });
   };
 }

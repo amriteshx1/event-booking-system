@@ -115,3 +115,51 @@ export const searchEventsQuerySchema = z
   });
 
 export type SearchEventsQuery = z.infer<typeof searchEventsQuerySchema>;
+
+export const eventIdParamsSchema = z.object({
+  id: z.string().uuid('Event ID must be a valid UUID.'),
+});
+
+export const updateEventSchema = z
+  .object({
+    eventCode: z
+      .string()
+      .trim()
+      .min(1, 'eventCode cannot be empty.')
+      .max(64, 'eventCode must be at most 64 characters.')
+      .optional(),
+    name: z
+      .string()
+      .trim()
+      .min(1, 'name cannot be empty.')
+      .max(200, 'name must be at most 200 characters.')
+      .optional(),
+    venue: z
+      .string()
+      .trim()
+      .min(1, 'venue cannot be empty.')
+      .max(200, 'venue must be at most 200 characters.')
+      .optional(),
+    category: z
+      .string()
+      .trim()
+      .min(1, 'category cannot be empty.')
+      .max(80, 'category must be at most 80 characters.')
+      .optional(),
+    dateTime: isoDateTimeSchema.optional(),
+    ticketPrice: priceSchema.optional(),
+  })
+  .strict('Unknown or disallowed field in update payload (use add-seats to modify seat capacity).')
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field must be provided to update an event.',
+  });
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({ invalid_type_error: 'seats must be a number.' })
+    .int('seats must be a whole number.')
+    .min(1, 'seats must be at least 1.'),
+});
+
+export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+export type AddSeatsInput = z.infer<typeof addSeatsSchema>;
