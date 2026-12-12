@@ -1,0 +1,27 @@
+{
+  "name": "event-booking-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:generate": "npm --workspace=@event-booking/db run generate",
+    "db:migrate": "npm --workspace=@event-booking/db run migrate",
+    "db:migrate:test": "npm --workspace=@event-booking/db run migrate:test",
+    "db:seed": "npm --workspace=@event-booking/db run seed",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "build": "npm --workspaces --if-present run build",
+    "test": "npm --workspaces --if-present run test"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
