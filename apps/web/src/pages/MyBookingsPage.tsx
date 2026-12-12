@@ -1,6 +1,6 @@
 import {
   AlertCircle,
-  Calendar,
+  Clock,
   Loader2,
   MapPin,
   RefreshCw,
@@ -11,7 +11,6 @@ import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Layout } from '@/components/Layout';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -108,7 +107,7 @@ export function MyBookingsPage() {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
               Your Passes
             </p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0C1821]">
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.02em] text-[#0C1821]">
               My Bookings
             </h1>
           </div>
@@ -196,50 +195,98 @@ export function MyBookingsPage() {
               const bookedDate = formatEventDate(booking.bookedAt);
               const eventStarted = isEventStarted(booking.event.dateTime);
               const canCancel = booking.status === 'confirmed' && !eventStarted;
+              const isCancelled = booking.status === 'cancelled';
 
               return (
                 <article
                   key={booking.id}
                   className={cn(
-                    'flex flex-col justify-between gap-5 rounded-2xl border border-[#DCE2E8] bg-white p-5 transition-colors sm:flex-row sm:items-center',
-                    booking.status === 'cancelled' && 'opacity-75'
+                    'relative flex flex-col overflow-hidden rounded-2xl border border-[#DCE2E8] bg-white transition-all duration-150 sm:flex-row',
+                    isCancelled && 'bg-[#FAFBFD] opacity-80'
                   )}
                 >
-                  <div className="min-w-0 flex-1 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge
-                        variant={
-                          booking.status === 'confirmed' ? 'success' : 'neutral'
-                        }
-                        className="capitalize"
+                  {/* Left date stub */}
+                  <div
+                    className={cn(
+                      'flex items-center justify-between gap-4 border-b border-dashed border-[#D3DCE4] px-5 py-3.5 sm:w-28 sm:shrink-0 sm:flex-col sm:justify-center sm:gap-1 sm:border-b-0 sm:border-r sm:px-4 sm:py-5',
+                      isCancelled ? 'bg-[#F0F3F6]' : 'bg-[#F8FAFC]'
+                    )}
+                  >
+                    <div className="flex items-baseline gap-2 sm:flex-col sm:items-center sm:gap-0">
+                      <span
+                        className={cn(
+                          'font-mono text-[11px] font-semibold tracking-[0.16em]',
+                          isCancelled ? 'text-[#788999]' : 'text-[#0F766E]'
+                        )}
                       >
-                        {booking.status}
-                      </Badge>
-                      <Badge variant="mono">{booking.event.eventCode}</Badge>
-                      <Badge variant="neutral" className="capitalize">
-                        {booking.event.category}
-                      </Badge>
-                      {eventStarted && booking.status === 'confirmed' && (
-                        <Badge variant="warning">Event Started</Badge>
-                      )}
+                        {eventDate.monthShort}
+                      </span>
+                      <span className="font-[var(--font-display)] text-2xl font-bold leading-none text-[#0C1821] sm:mt-1 sm:text-3xl tabular-nums">
+                        {eventDate.dayNum}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#788999] tabular-nums">
+                      {eventDate.yearNum}
+                    </span>
+                  </div>
+
+                  {/* Pass body */}
+                  <div className="min-w-0 flex-1 space-y-2 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-mono text-xs text-[#64748B]">
+                        <span className="font-medium text-[#334155]">
+                          {booking.event.eventCode}
+                        </span>
+                        <span className="mx-1.5 text-[#CBD5DF]">·</span>
+                        <span className="capitalize">
+                          {booking.event.category}
+                        </span>
+                      </p>
+
+                      <span
+                        className={cn(
+                          'inline-flex items-center gap-1.5 text-xs font-semibold capitalize',
+                          isCancelled
+                            ? 'text-[#64748B]'
+                            : eventStarted
+                              ? 'text-[#B45309]'
+                              : 'text-[#15803D]'
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'h-1.5 w-1.5 rounded-full',
+                            isCancelled
+                              ? 'bg-[#94A3B8]'
+                              : eventStarted
+                                ? 'bg-[#D97706]'
+                                : 'bg-[#16A34A]'
+                          )}
+                        />
+                        {isCancelled
+                          ? 'Cancelled'
+                          : eventStarted
+                            ? 'Confirmed · Started'
+                            : 'Confirmed'}
+                      </span>
                     </div>
 
-                    <h2 className="text-lg font-bold tracking-tight text-[#0C1821]">
+                    <h2 className="text-lg font-bold tracking-[-0.015em] text-[#0C1821]">
                       {booking.event.name}
                     </h2>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-[#4B5C6B]">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-[#4B5C6B]">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-[#788999]" />
+                        <MapPin className="h-3.5 w-3.5 text-[#788999]" />
                         {booking.event.venue}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 tabular-nums">
-                        <Calendar className="h-4 w-4 text-[#788999]" />
-                        {eventDate.fullLabel}
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums">
+                        <Clock className="h-3.5 w-3.5 text-[#788999]" />
+                        {eventDate.timeLabel}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#788999] tabular-nums">
+                    <p className="pt-0.5 text-xs text-[#788999] tabular-nums">
                       Booked {bookedDate.fullLabel}
                       {booking.cancelledAt
                         ? ` · Cancelled ${formatEventDate(booking.cancelledAt).fullLabel}`
@@ -247,7 +294,17 @@ export function MyBookingsPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-4 border-t border-dashed border-[#DCE2E8] pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                  {/* Right admission & cancel stub with perforated seam */}
+                  <div className="relative flex flex-row items-center justify-between gap-4 border-t border-dashed border-[#D3DCE4] px-5 py-4 sm:w-52 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0 sm:px-5 sm:py-5">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none hidden sm:block absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#DCE2E8] bg-[#F4F6F8]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none hidden sm:block absolute -bottom-2.5 -left-2.5 h-5 w-5 rounded-full border border-[#DCE2E8] bg-[#F4F6F8]"
+                    />
+
                     <div className="sm:text-right">
                       <p className="font-mono text-xs text-[#4B5C6B] tabular-nums">
                         {booking.tickets}{' '}

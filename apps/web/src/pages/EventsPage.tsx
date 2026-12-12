@@ -45,8 +45,9 @@ export function EventsPage() {
     void fetchUpcoming();
   }, [fetchUpcoming]);
 
-  async function handleSearch() {
-    if (!hasActiveFilters(filters)) {
+  async function handleSearch(overrideValues?: FilterFormValues) {
+    const activeValues = overrideValues ?? filters;
+    if (!hasActiveFilters(activeValues)) {
       await fetchUpcoming();
       return;
     }
@@ -55,7 +56,7 @@ export function EventsPage() {
     setError(null);
     try {
       const { events: rows } = await eventsApi.search(
-        toApiSearchFilters(filters)
+        toApiSearchFilters(activeValues)
       );
       setEvents(rows);
       setIsFiltered(true);
@@ -121,7 +122,7 @@ export function EventsPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={isFiltered ? handleSearch : fetchUpcoming}
+              onClick={() => (isFiltered ? void handleSearch() : void fetchUpcoming())}
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Retry

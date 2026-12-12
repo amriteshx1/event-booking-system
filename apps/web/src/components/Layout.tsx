@@ -24,26 +24,46 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }
 
   const navItems = [
-    { to: '/', label: 'Upcoming Events', icon: CalendarDays, end: true },
-    { to: '/bookings', label: 'My Bookings', icon: TicketCheck, end: false },
+    {
+      to: '/',
+      label: 'Upcoming Events',
+      shortLabel: 'Events',
+      icon: CalendarDays,
+      end: true,
+    },
+    {
+      to: '/bookings',
+      label: 'My Bookings',
+      shortLabel: 'Bookings',
+      icon: TicketCheck,
+      end: false,
+    },
     ...(user?.role === 'ADMIN'
-      ? [{ to: '/admin', label: 'Admin Studio', icon: ShieldCheck, end: false }]
+      ? [
+          {
+            to: '/admin',
+            label: 'Admin Studio',
+            shortLabel: 'Admin',
+            icon: ShieldCheck,
+            end: false,
+          },
+        ]
       : []),
   ];
 
   return (
     <div className="min-h-screen bg-[#F4F6F8] text-[#0C1821]">
-      <header className="sticky top-0 z-40 border-b border-[#DCE2E8] bg-[#F4F6F8]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#DCE2E8] bg-white/88 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-8">
             <NavLink
               to="/"
-              className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-lg"
+              className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-white shadow-2xs">
                 <Ticket className="h-4 w-4" />
               </span>
-              <span className="font-[var(--font-display)] text-base font-bold tracking-tight">
+              <span className="font-[var(--font-display)] text-base font-bold tracking-[-0.02em]">
                 StagePass
               </span>
             </NavLink>
@@ -61,10 +81,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     end={item.end}
                     className={({ isActive }) =>
                       cn(
-                        'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                        'inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-150',
                         isActive
-                          ? 'bg-[#0C1821] text-white'
-                          : 'text-[#4B5C6B] hover:bg-[#E6ECEF] hover:text-[#0C1821]'
+                          ? 'bg-[#0C1821] text-white shadow-2xs'
+                          : 'text-[#4B5C6B] hover:bg-[#EBF0F4] hover:text-[#0C1821]'
                       )
                     }
                   >
@@ -78,13 +98,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-3">
             {user && (
-              <div className="hidden items-center gap-2 text-right sm:flex">
+              <div className="hidden items-center gap-2 sm:flex">
                 <span className="text-sm font-semibold text-[#0C1821]">
                   {user.name}
                 </span>
-                {user.role === 'ADMIN' && (
-                  <Badge variant="accent">Admin</Badge>
-                )}
+                {user.role === 'ADMIN' && <Badge variant="accent">Admin</Badge>}
               </div>
             )}
             <Button
@@ -101,7 +119,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Mobile navigation"
-          className="flex items-center gap-1 overflow-x-auto border-t border-[#DCE2E8] px-4 py-2 md:hidden"
+          className="grid border-t border-[#EBF0F4] bg-[#F8FAFC] px-3 py-1.5 md:hidden"
+          style={{
+            gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))`,
+          }}
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -112,15 +133,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
+                    'inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-colors',
                     isActive
                       ? 'bg-[#0C1821] text-white'
                       : 'text-[#4B5C6B] hover:bg-[#E6ECEF] hover:text-[#0C1821]'
                   )
                 }
               >
-                <Icon className="h-3.5 w-3.5" />
-                {item.label}
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{item.shortLabel}</span>
               </NavLink>
             );
           })}

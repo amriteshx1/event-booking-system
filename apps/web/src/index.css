@@ -44,3 +44,45 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+/* Tactile Radix dialog transitions (ease-out-quart) */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogScaleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.dialog-overlay[data-state="open"] {
+  animation: overlayFadeIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialog-content[data-state="open"] {
+  animation: dialogScaleIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle architectural grid for auth editorial panel */
+.bg-boxoffice-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-overlay[data-state="open"],
+  .dialog-content[data-state="open"] {
+    animation: none;
+  }
+}

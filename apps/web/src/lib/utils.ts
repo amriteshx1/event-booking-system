@@ -15,11 +15,30 @@ export function formatCurrency(amount: number): string {
 }
 
 export function formatEventDate(isoString: string): {
+  monthShort: string;
+  dayNum: string;
+  weekdayShort: string;
+  yearNum: string;
   dateLabel: string;
   timeLabel: string;
   fullLabel: string;
 } {
   const date = new Date(isoString);
+  const monthShort = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+  })
+    .format(date)
+    .toUpperCase();
+  const dayNum = new Intl.DateTimeFormat('en-US', {
+    day: '2-digit',
+  }).format(date);
+  const weekdayShort = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+  }).format(date);
+  const yearNum = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+  }).format(date);
+
   const dateLabel = new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     month: 'short',
@@ -33,6 +52,10 @@ export function formatEventDate(isoString: string): {
   }).format(date);
 
   return {
+    monthShort,
+    dayNum,
+    weekdayShort,
+    yearNum,
     dateLabel,
     timeLabel,
     fullLabel: `${dateLabel} · ${timeLabel}`,

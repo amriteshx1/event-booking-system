@@ -95,6 +95,10 @@ export function AdminEventsPage() {
     }
   }
 
+  const upcomingCount = events.filter((e) => !isEventStarted(e.dateTime)).length;
+  const soldOutCount = events.filter((e) => e.seatsAvailable === 0).length;
+  const totalOpenSeats = events.reduce((acc, e) => acc + e.seatsAvailable, 0);
+
   return (
     <Layout>
       <div className="space-y-6">
@@ -103,9 +107,15 @@ export function AdminEventsPage() {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
               Admin Studio
             </p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0C1821]">
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.02em] text-[#0C1821]">
               Event Inventory
             </h1>
+            {!loading && !error && events.length > 0 && (
+              <p className="mt-1.5 font-mono text-xs text-[#4B5C6B] tabular-nums">
+                {events.length} total · {upcomingCount} upcoming ·{' '}
+                {soldOutCount} sold out · {totalOpenSeats} open seats
+              </p>
+            )}
           </div>
 
           <Button onClick={() => setCreateOpen(true)} size="md">
