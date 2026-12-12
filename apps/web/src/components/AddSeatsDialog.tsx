@@ -94,7 +94,7 @@ export function AddSeatsDialog({
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#F1C5C4] bg-[#FDF2F2] px-3.5 py-2.5 text-sm text-[#A51B18]"
+              className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
@@ -118,9 +118,9 @@ export function AddSeatsDialog({
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#E5E1D8] bg-[#F8F7F4] px-4 py-3 text-sm tabular-nums">
-            <span className="text-[#615F59]">New available capacity</span>
-            <span className="font-mono font-bold text-[#141413]">
+          <div className="flex items-center justify-between rounded-xl border border-[#DCE2E8] bg-[#F4F6F8] px-4 py-3 text-sm tabular-nums">
+            <span className="text-[#4B5C6B]">New available capacity</span>
+            <span className="font-mono font-semibold text-[#0C1821]">
               {event.seatsAvailable} → {previewSeats}
             </span>
           </div>

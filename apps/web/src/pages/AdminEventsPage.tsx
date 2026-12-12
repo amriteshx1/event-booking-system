@@ -100,10 +100,10 @@ export function AdminEventsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#D94826]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
               Admin Studio
             </p>
-            <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#141413]">
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0C1821]">
               Event Inventory
             </h1>
           </div>
@@ -117,7 +117,7 @@ export function AdminEventsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F1C5C4] bg-[#FDF2F2] p-5 text-sm text-[#A51B18] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F5C2CE] bg-[#FFF1F4] p-5 text-sm text-[#9F1239] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -135,14 +135,14 @@ export function AdminEventsPage() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="h-20 animate-pulse rounded-2xl border border-[#E5E1D8] bg-white"
+                className="h-20 animate-pulse rounded-2xl border border-[#DCE2E8] bg-white"
               />
             ))}
           </div>
         ) : !error && events.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D8D3C8] bg-white px-6 py-16 text-center">
-            <h2 className="text-lg font-bold text-[#141413]">No events yet</h2>
-            <p className="mt-1 text-sm text-[#615F59]">
+          <div className="rounded-2xl border border-dashed border-[#CBD5DF] bg-white px-6 py-16 text-center">
+            <h2 className="text-lg font-bold text-[#0C1821]">No events yet</h2>
+            <p className="mt-1 text-sm text-[#4B5C6B]">
               Create your first event to start accepting bookings.
             </p>
             <Button className="mt-5" onClick={() => setCreateOpen(true)}>
@@ -151,11 +151,11 @@ export function AdminEventsPage() {
             </Button>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-[#E5E1D8] bg-white">
+          <div className="overflow-hidden rounded-2xl border border-[#DCE2E8] bg-white">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E5E1D8] bg-[#F8F7F4] text-xs font-semibold uppercase tracking-wider text-[#615F59]">
+                  <tr className="border-b border-[#DCE2E8] bg-[#F4F6F8] text-xs font-semibold uppercase tracking-wider text-[#4B5C6B]">
                     <th className="px-5 py-3.5">Event</th>
                     <th className="px-4 py-3.5">Category</th>
                     <th className="px-4 py-3.5">Date & Time</th>
@@ -164,7 +164,7 @@ export function AdminEventsPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFECE5]">
+                <tbody className="divide-y divide-[#EBF0F4]">
                   {events.map((event) => {
                     const started = isEventStarted(event.dateTime);
                     const { fullLabel } = formatEventDate(event.dateTime);
@@ -172,17 +172,17 @@ export function AdminEventsPage() {
                     return (
                       <tr
                         key={event.id}
-                        className="transition-colors hover:bg-[#FAF9F6]"
+                        className="transition-colors hover:bg-[#F8FAFC]"
                       >
                         <td className="px-5 py-4">
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="mono">{event.eventCode}</Badge>
                             {started && <Badge variant="neutral">Past</Badge>}
                           </div>
-                          <p className="mt-1 font-bold text-[#141413]">
+                          <p className="mt-1 font-bold text-[#0C1821]">
                             {event.name}
                           </p>
-                          <p className="text-xs text-[#615F59]">{event.venue}</p>
+                          <p className="text-xs text-[#4B5C6B]">{event.venue}</p>
                         </td>
 
                         <td className="px-4 py-4">
@@ -191,11 +191,11 @@ export function AdminEventsPage() {
                           </Badge>
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-xs text-[#4E4C47] tabular-nums">
+                        <td className="whitespace-nowrap px-4 py-4 text-xs text-[#3B4C5B] tabular-nums">
                           {fullLabel}
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-right font-mono font-semibold text-[#141413] tabular-nums">
+                        <td className="whitespace-nowrap px-4 py-4 text-right font-mono font-semibold text-[#0C1821] tabular-nums">
                           {formatCurrency(event.ticketPrice)}
                         </td>
 
@@ -203,7 +203,7 @@ export function AdminEventsPage() {
                           {event.seatsAvailable === 0 ? (
                             <Badge variant="danger">0 (Sold Out)</Badge>
                           ) : (
-                            <span className="font-mono font-semibold text-[#141413]">
+                            <span className="font-mono font-semibold text-[#0C1821]">
                               {event.seatsAvailable}
                             </span>
                           )}
@@ -305,7 +305,7 @@ export function AdminEventsPage() {
           {deleteError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#F1C5C4] bg-[#FDF2F2] px-3.5 py-2.5 text-sm text-[#A51B18]"
+              className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{deleteError}</span>

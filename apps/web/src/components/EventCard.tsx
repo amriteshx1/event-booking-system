@@ -17,7 +17,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
   const { dateLabel, timeLabel } = formatEventDate(event.dateTime);
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-[#E5E1D8] bg-white transition-all duration-150 hover:border-[#CBC5B8] hover:shadow-sm">
+    <article className="group flex flex-col justify-between rounded-2xl border border-[#DCE2E8] bg-white transition-all duration-150 hover:border-[#B6C4D1] hover:shadow-sm">
       <div className="p-5">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -42,34 +42,34 @@ export function EventCard({ event, onBook }: EventCardProps) {
           )}
         </div>
 
-        <h3 className="text-lg font-bold leading-snug tracking-tight text-[#141413]">
+        <h3 className="text-lg font-bold leading-snug tracking-tight text-[#0C1821]">
           {event.name}
         </h3>
 
-        <dl className="mt-3.5 space-y-2 text-sm text-[#615F59]">
+        <dl className="mt-3.5 space-y-2 text-sm text-[#4B5C6B]">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-[#8E8B82]" />
+            <MapPin className="h-4 w-4 shrink-0 text-[#788999]" />
             <dd className="truncate">{event.venue}</dd>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 shrink-0 text-[#8E8B82]" />
+              <Calendar className="h-4 w-4 shrink-0 text-[#788999]" />
               <dd className="tabular-nums">{dateLabel}</dd>
             </div>
             <div className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-[#8E8B82]" />
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#788999]" />
               <dd className="tabular-nums">{timeLabel}</dd>
             </div>
           </div>
         </dl>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-dashed border-[#E5E1D8] px-5 py-4">
+      <div className="flex items-center justify-between gap-4 border-t border-dashed border-[#DCE2E8] px-5 py-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8E8B82]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#788999]">
             Ticket price
           </p>
-          <p className="font-mono text-lg font-bold tracking-tight text-[#141413] tabular-nums">
+          <p className="font-mono text-lg font-semibold tracking-tight text-[#0C1821] tabular-nums">
             {formatCurrency(event.ticketPrice)}
           </p>
         </div>

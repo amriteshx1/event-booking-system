@@ -4,22 +4,22 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F6F8] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98]',
   {
     variants: {
       variant: {
         primary:
-          'bg-[#D94826] text-white shadow-xs hover:bg-[#BF3B1C]',
+          'bg-[#0F766E] text-white shadow-xs hover:bg-[#115E59]',
         secondary:
-          'bg-[#141413] text-white shadow-xs hover:bg-[#2B2A28]',
+          'bg-[#0C1821] text-white shadow-xs hover:bg-[#1B2F3E]',
         outline:
-          'border border-[#D8D3C8] bg-white text-[#141413] hover:bg-[#F2F0EB]',
+          'border border-[#CBD5DF] bg-white text-[#0C1821] hover:bg-[#EBF0F4]',
         ghost:
-          'text-[#615F59] hover:bg-[#EFECE5] hover:text-[#141413]',
+          'text-[#4B5C6B] hover:bg-[#E6ECEF] hover:text-[#0C1821]',
         destructive:
-          'bg-[#C5221F] text-white shadow-xs hover:bg-[#A51B18]',
+          'bg-[#BE123C] text-white shadow-xs hover:bg-[#9F1239]',
         destructiveOutline:
-          'border border-[#F1C5C4] bg-white text-[#C5221F] hover:bg-[#FDF2F2]',
+          'border border-[#F5C2CE] bg-white text-[#BE123C] hover:bg-[#FFF1F4]',
       },
       size: {
         sm: 'h-8 px-3 text-xs',

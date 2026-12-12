@@ -146,7 +146,7 @@ export function EventFormDialog({
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#F1C5C4] bg-[#FDF2F2] px-3.5 py-2.5 text-sm text-[#A51B18]"
+              className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
@@ -155,9 +155,9 @@ export function EventFormDialog({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="ev-code">Event code</Label>
+              <Label htmlFor={`${mode}-ev-code`}>Event code</Label>
               <Input
-                id="ev-code"
+                id={`${mode}-ev-code`}
                 placeholder="CONC-2027-01"
                 value={eventCode}
                 onChange={(e) => setEventCode(e.target.value)}
@@ -167,16 +167,16 @@ export function EventFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="ev-category">Category</Label>
+              <Label htmlFor={`${mode}-ev-category`}>Category</Label>
               <Input
-                id="ev-category"
-                list="category-presets"
+                id={`${mode}-ev-category`}
+                list={`${mode}-category-presets`}
                 placeholder="concert"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 required
               />
-              <datalist id="category-presets">
+              <datalist id={`${mode}-category-presets`}>
                 {CATEGORY_PRESETS.map((cat) => (
                   <option key={cat} value={cat} />
                 ))}
@@ -185,9 +185,9 @@ export function EventFormDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="ev-name">Event name</Label>
+            <Label htmlFor={`${mode}-ev-name`}>Event name</Label>
             <Input
-              id="ev-name"
+              id={`${mode}-ev-name`}
               placeholder="Midnight Echoes Live Concert"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -196,9 +196,9 @@ export function EventFormDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="ev-venue">Venue</Label>
+            <Label htmlFor={`${mode}-ev-venue`}>Venue</Label>
             <Input
-              id="ev-venue"
+              id={`${mode}-ev-venue`}
               placeholder="Grand Arena Auditorium"
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
@@ -208,9 +208,9 @@ export function EventFormDialog({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="ev-datetime">Date & time</Label>
+              <Label htmlFor={`${mode}-ev-datetime`}>Date & time</Label>
               <Input
-                id="ev-datetime"
+                id={`${mode}-ev-datetime`}
                 type="datetime-local"
                 value={dateTime}
                 onChange={(e) => setDateTime(e.target.value)}
@@ -219,9 +219,9 @@ export function EventFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="ev-price">Ticket price ($)</Label>
+              <Label htmlFor={`${mode}-ev-price`}>Ticket price ($)</Label>
               <Input
-                id="ev-price"
+                id={`${mode}-ev-price`}
                 type="number"
                 min="0"
                 step="0.01"
@@ -235,9 +235,9 @@ export function EventFormDialog({
 
           {mode === 'create' ? (
             <div className="space-y-1.5">
-              <Label htmlFor="ev-seats">Initial seats available</Label>
+              <Label htmlFor={`${mode}-ev-seats`}>Initial seats available</Label>
               <Input
-                id="ev-seats"
+                id={`${mode}-ev-seats`}
                 type="number"
                 min="0"
                 step="1"
@@ -249,9 +249,9 @@ export function EventFormDialog({
             </div>
           ) : (
             event && (
-              <p className="rounded-lg border border-[#E5E1D8] bg-[#F8F7F4] px-3.5 py-2.5 text-xs text-[#615F59] tabular-nums">
+              <p className="rounded-lg border border-[#DCE2E8] bg-[#F4F6F8] px-3.5 py-2.5 text-xs text-[#4B5C6B] tabular-nums">
                 Current seats available:{' '}
-                <strong className="text-[#141413]">
+                <strong className="text-[#0C1821]">
                   {event.seatsAvailable}
                 </strong>
                 . To increase seat capacity, use the <strong>Add Seats</strong>{' '}

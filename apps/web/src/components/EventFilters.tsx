@@ -92,7 +92,7 @@ export function EventFilters({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-[#E5E1D8] bg-white p-4 shadow-2xs sm:p-5"
+      className="rounded-2xl border border-[#DCE2E8] bg-white p-4 shadow-2xs sm:p-5"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -100,7 +100,7 @@ export function EventFilters({
             Event name
           </Label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8E8B82]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#788999]" />
             <Input
               id="filter-name"
               type="text"
@@ -133,7 +133,7 @@ export function EventFilters({
             id="filter-category"
             value={values.category}
             onChange={(e) => updateField('category', e.target.value)}
-            className="flex h-10 w-full rounded-lg border border-[#D8D3C8] bg-white px-3 py-2 text-sm text-[#141413] focus-visible:border-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413]/15"
+            className="flex h-10 w-full rounded-lg border border-[#CBD5DF] bg-white px-3 py-2 text-sm text-[#0C1821] focus-visible:border-[#0F766E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/20"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat.value} value={cat.value}>
@@ -154,7 +154,7 @@ export function EventFilters({
             <SlidersHorizontal className="h-4 w-4" />
             <span>Date & Price</span>
             {activeAdvancedCount > 0 && (
-              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#141413] px-1 text-[10px] font-bold text-white tabular-nums">
+              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0C1821] px-1 text-[10px] font-bold text-white tabular-nums">
                 {activeAdvancedCount}
               </span>
             )}
@@ -166,7 +166,7 @@ export function EventFilters({
       </div>
 
       {showAdvanced && (
-        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EFECE5] pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EBF0F4] pt-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Label htmlFor="filter-start-date" className="mb-1.5 block">
               From date

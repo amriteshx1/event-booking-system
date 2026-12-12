@@ -105,10 +105,10 @@ export function MyBookingsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#D94826]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0F766E]">
               Your Passes
             </p>
-            <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#141413]">
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0C1821]">
               My Bookings
             </h1>
           </div>
@@ -117,7 +117,7 @@ export function MyBookingsPage() {
             <div
               role="tablist"
               aria-label="Filter bookings by status"
-              className="inline-flex rounded-xl border border-[#E5E1D8] bg-white p-1"
+              className="inline-flex rounded-xl border border-[#DCE2E8] bg-white p-1"
             >
               {(
                 [
@@ -135,8 +135,8 @@ export function MyBookingsPage() {
                   className={cn(
                     'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors tabular-nums',
                     statusFilter === tab.id
-                      ? 'bg-[#141413] text-white'
-                      : 'text-[#615F59] hover:text-[#141413]'
+                      ? 'bg-[#0C1821] text-white'
+                      : 'text-[#4B5C6B] hover:text-[#0C1821]'
                   )}
                 >
                   {tab.label}
@@ -149,7 +149,7 @@ export function MyBookingsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F1C5C4] bg-[#FDF2F2] p-5 text-sm text-[#A51B18] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F5C2CE] bg-[#FFF1F4] p-5 text-sm text-[#9F1239] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -167,17 +167,17 @@ export function MyBookingsPage() {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-36 animate-pulse rounded-2xl border border-[#E5E1D8] bg-white p-5"
+                className="h-36 animate-pulse rounded-2xl border border-[#DCE2E8] bg-white p-5"
               />
             ))}
           </div>
         ) : !error && bookings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D8D3C8] bg-white px-6 py-16 text-center">
-            <Ticket className="h-10 w-10 text-[#8E8B82]" />
-            <h2 className="mt-4 text-lg font-bold text-[#141413]">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#CBD5DF] bg-white px-6 py-16 text-center">
+            <Ticket className="h-10 w-10 text-[#788999]" />
+            <h2 className="mt-4 text-lg font-bold text-[#0C1821]">
               No bookings yet
             </h2>
-            <p className="mt-1 max-w-sm text-sm text-[#615F59]">
+            <p className="mt-1 max-w-sm text-sm text-[#4B5C6B]">
               Browse upcoming concerts, conferences, sports, and theatre shows
               to reserve your seats.
             </p>
@@ -186,7 +186,7 @@ export function MyBookingsPage() {
             </Button>
           </div>
         ) : visibleBookings.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D8D3C8] bg-white px-6 py-12 text-center text-sm text-[#615F59]">
+          <div className="rounded-2xl border border-dashed border-[#CBD5DF] bg-white px-6 py-12 text-center text-sm text-[#4B5C6B]">
             No {statusFilter} bookings found.
           </div>
         ) : (
@@ -201,7 +201,7 @@ export function MyBookingsPage() {
                 <article
                   key={booking.id}
                   className={cn(
-                    'flex flex-col justify-between gap-5 rounded-2xl border border-[#E5E1D8] bg-white p-5 transition-colors sm:flex-row sm:items-center',
+                    'flex flex-col justify-between gap-5 rounded-2xl border border-[#DCE2E8] bg-white p-5 transition-colors sm:flex-row sm:items-center',
                     booking.status === 'cancelled' && 'opacity-75'
                   )}
                 >
@@ -224,22 +224,22 @@ export function MyBookingsPage() {
                       )}
                     </div>
 
-                    <h2 className="text-lg font-bold tracking-tight text-[#141413]">
+                    <h2 className="text-lg font-bold tracking-tight text-[#0C1821]">
                       {booking.event.name}
                     </h2>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-[#615F59]">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-[#4B5C6B]">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-[#8E8B82]" />
+                        <MapPin className="h-4 w-4 text-[#788999]" />
                         {booking.event.venue}
                       </span>
                       <span className="inline-flex items-center gap-1.5 tabular-nums">
-                        <Calendar className="h-4 w-4 text-[#8E8B82]" />
+                        <Calendar className="h-4 w-4 text-[#788999]" />
                         {eventDate.fullLabel}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#8E8B82] tabular-nums">
+                    <p className="text-xs text-[#788999] tabular-nums">
                       Booked {bookedDate.fullLabel}
                       {booking.cancelledAt
                         ? ` · Cancelled ${formatEventDate(booking.cancelledAt).fullLabel}`
@@ -247,14 +247,14 @@ export function MyBookingsPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-4 border-t border-dashed border-[#E5E1D8] pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                  <div className="flex flex-row items-center justify-between gap-4 border-t border-dashed border-[#DCE2E8] pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
                     <div className="sm:text-right">
-                      <p className="font-mono text-xs text-[#615F59] tabular-nums">
+                      <p className="font-mono text-xs text-[#4B5C6B] tabular-nums">
                         {booking.tickets}{' '}
                         {booking.tickets === 1 ? 'ticket' : 'tickets'} ×{' '}
                         {formatCurrency(booking.unitPrice)}
                       </p>
-                      <p className="mt-0.5 font-mono text-xl font-extrabold text-[#141413] tabular-nums">
+                      <p className="mt-0.5 font-mono text-xl font-semibold text-[#0C1821] tabular-nums">
                         {formatCurrency(booking.totalPrice)}
                       </p>
                     </div>
@@ -310,7 +310,7 @@ export function MyBookingsPage() {
           {cancelError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#F1C5C4] bg-[#FDF2F2] px-3.5 py-2.5 text-sm text-[#A51B18]"
+              className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{cancelError}</span>

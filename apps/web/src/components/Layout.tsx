@@ -32,18 +32,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#141413]">
-      <header className="sticky top-0 z-40 border-b border-[#E5E1D8] bg-[#F8F7F4]/90 backdrop-blur-md">
+    <div className="min-h-screen bg-[#F4F6F8] text-[#0C1821]">
+      <header className="sticky top-0 z-40 border-b border-[#DCE2E8] bg-[#F4F6F8]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-7">
             <NavLink
               to="/"
-              className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] rounded-lg"
+              className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-lg"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#D94826] text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-white">
                 <Ticket className="h-4 w-4" />
               </span>
-              <span className="text-base font-extrabold tracking-tight">
+              <span className="font-[var(--font-display)] text-base font-bold tracking-tight">
                 StagePass
               </span>
             </NavLink>
@@ -63,8 +63,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       cn(
                         'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
                         isActive
-                          ? 'bg-[#141413] text-white'
-                          : 'text-[#615F59] hover:bg-[#EFECE5] hover:text-[#141413]'
+                          ? 'bg-[#0C1821] text-white'
+                          : 'text-[#4B5C6B] hover:bg-[#E6ECEF] hover:text-[#0C1821]'
                       )
                     }
                   >
@@ -79,7 +79,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             {user && (
               <div className="hidden items-center gap-2 text-right sm:flex">
-                <span className="text-sm font-semibold text-[#141413]">
+                <span className="text-sm font-semibold text-[#0C1821]">
                   {user.name}
                 </span>
                 {user.role === 'ADMIN' && (
@@ -101,7 +101,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Mobile navigation"
-          className="flex items-center gap-1 overflow-x-auto border-t border-[#E5E1D8] px-4 py-2 md:hidden"
+          className="flex items-center gap-1 overflow-x-auto border-t border-[#DCE2E8] px-4 py-2 md:hidden"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -114,8 +114,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
                     isActive
-                      ? 'bg-[#141413] text-white'
-                      : 'text-[#615F59] hover:bg-[#EFECE5] hover:text-[#141413]'
+                      ? 'bg-[#0C1821] text-white'
+                      : 'text-[#4B5C6B] hover:bg-[#E6ECEF] hover:text-[#0C1821]'
                   )
                 }
               >

@@ -110,7 +110,7 @@ export function BookEventDialog({
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#F1C5C4] bg-[#FDF2F2] px-3.5 py-2.5 text-sm text-[#A51B18]"
+              className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
@@ -120,7 +120,7 @@ export function BookEventDialog({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="ticket-quantity">Number of tickets</Label>
-              <span className="text-xs font-medium text-[#615F59] tabular-nums">
+              <span className="text-xs font-medium text-[#4B5C6B] tabular-nums">
                 {maxSeats} available
               </span>
             </div>
@@ -165,19 +165,19 @@ export function BookEventDialog({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E5E1D8] bg-[#F8F7F4] p-4">
-            <div className="flex items-center justify-between text-sm text-[#615F59]">
+          <div className="rounded-xl border border-[#DCE2E8] bg-[#F4F6F8] p-4">
+            <div className="flex items-center justify-between text-sm text-[#4B5C6B]">
               <span>Unit price</span>
               <span className="font-mono tabular-nums">
                 {formatCurrency(event.ticketPrice)} ×{' '}
                 {Math.max(0, ticketCount)}
               </span>
             </div>
-            <div className="mt-2 flex items-center justify-between border-t border-dashed border-[#D8D3C8] pt-2.5">
-              <span className="text-sm font-bold text-[#141413]">Total</span>
+            <div className="mt-2 flex items-center justify-between border-t border-dashed border-[#CBD5DF] pt-2.5">
+              <span className="text-sm font-bold text-[#0C1821]">Total</span>
               <span
                 data-testid="booking-total-price"
-                className="font-mono text-xl font-extrabold text-[#141413] tabular-nums"
+                className="font-mono text-xl font-semibold text-[#0C1821] tabular-nums"
               >
                 {formatCurrency(totalPrice)}
               </span>
