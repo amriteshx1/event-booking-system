@@ -1,8 +1,8 @@
-import { asc, gt, sql } from 'drizzle-orm';
+import { and, asc, gt, gte, ilike, lte, type SQL, sql } from 'drizzle-orm';
 import { type Database, type Event, events } from '@event-booking/db';
 import { AppError } from '../../errors/app-error.js';
 import { fromMoneyString, toMoneyString } from '../../utils/money.js';
-import type { CreateEventInput } from './events.schema.js';
+import type { CreateEventInput, SearchEventsQuery } from './events.schema.js';
 
 export interface SerializedEvent {
   id: string;
@@ -77,6 +77,45 @@ export class EventsService {
           .from(events)
           .where(gt(events.dateTime, new Date()))
           .orderBy(asc(events.dateTime));
+
+    return rows.map(serializeEvent);
+  }
+
+  async searchEvents(query: SearchEventsQuery): Promise<SerializedEvent[]> {
+    const conditions: SQL[] = [];
+
+    if (query.name) {
+      conditions.push(ilike(events.name, `%${query.name}%`));
+    }
+    if (query.venue) {
+      conditions.push(ilike(events.venue, `%${query.venue}%`));
+    }
+    if (query.category) {
+      conditions.push(
+        sql`lower(${events.category}) = ${query.category.toLowerCase()}`
+      );
+    }
+    if (query.startDate) {
+      conditions.push(gte(events.dateTime, query.startDate));
+    }
+    if (query.endDate) {
+      conditions.push(lte(events.dateTime, query.endDate));
+    }
+    if (query.minPrice !== undefined) {
+      conditions.push(gte(events.ticketPrice, toMoneyString(query.minPrice)));
+    }
+    if (query.maxPrice !== undefined) {
+      conditions.push(lte(events.ticketPrice, toMoneyString(query.maxPrice)));
+    }
+
+    const rows =
+      conditions.length > 0
+        ? await this.db
+            .select()
+            .from(events)
+            .where(and(...conditions))
+            .orderBy(asc(events.dateTime))
+        : await this.db.select().from(events).orderBy(asc(events.dateTime));
 
     return rows.map(serializeEvent);
   }

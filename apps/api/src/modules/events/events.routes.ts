@@ -1,7 +1,13 @@
 import { Router, type RequestHandler } from 'express';
-import { validateBody } from '../../middleware/validate.middleware.js';
+import {
+  validateBody,
+  validateQuery,
+} from '../../middleware/validate.middleware.js';
 import type { EventsController } from './events.controller.js';
-import { createEventSchema } from './events.schema.js';
+import {
+  createEventSchema,
+  searchEventsQuerySchema,
+} from './events.schema.js';
 
 export function createEventsRouter(
   controller: EventsController,
@@ -19,6 +25,11 @@ export function createEventsRouter(
     controller.create
   );
   router.get('/', controller.list);
+  router.get(
+    '/search',
+    validateQuery(searchEventsQuerySchema),
+    controller.search
+  );
 
   return router;
 }

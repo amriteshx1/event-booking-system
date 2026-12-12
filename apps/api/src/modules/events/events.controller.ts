@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import type { CreateEventInput } from './events.schema.js';
+import type { CreateEventInput, SearchEventsQuery } from './events.schema.js';
 import type { EventsService } from './events.service.js';
 
 export class EventsController {
@@ -16,6 +16,12 @@ export class EventsController {
     const requestedIncludePast = req.query.includePast === 'true';
     const includePast = requestedIncludePast && req.user?.role === 'ADMIN';
     const events = await this.eventsService.listEvents({ includePast });
+    res.status(200).json({ events });
+  };
+
+  search = async (_req: Request, res: Response): Promise<void> => {
+    const query = res.locals.validatedQuery as SearchEventsQuery;
+    const events = await this.eventsService.searchEvents(query);
     res.status(200).json({ events });
   };
 }

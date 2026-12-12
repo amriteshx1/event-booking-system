@@ -47,3 +47,71 @@ export const createEventSchema = z.object({
 });
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
+
+const optionalTrimmedString = z
+  .string()
+  .trim()
+  .optional()
+  .transform((val) => (val && val.length > 0 ? val : undefined));
+
+const optionalDateQuery = z
+  .string()
+  .trim()
+  .optional()
+  .transform((val) => (val && val.length > 0 ? val : undefined))
+  .refine((val) => val === undefined || !Number.isNaN(Date.parse(val)), {
+    message: 'Date filter must be a valid ISO date string.',
+  })
+  .transform((val) => (val ? new Date(val) : undefined));
+
+const optionalPriceQuery = z
+  .string()
+  .trim()
+  .optional()
+  .transform((val) => (val && val.length > 0 ? val : undefined))
+  .refine(
+    (val) => {
+      if (val === undefined) return true;
+      const num = Number(val);
+      return Number.isFinite(num) && num >= 0;
+    },
+    { message: 'Price filter must be a non-negative number.' }
+  )
+  .transform((val) => (val !== undefined ? Number(val) : undefined));
+
+export const searchEventsQuerySchema = z
+  .object({
+    name: optionalTrimmedString,
+    venue: optionalTrimmedString,
+    category: optionalTrimmedString,
+    startDate: optionalDateQuery,
+    endDate: optionalDateQuery,
+    minPrice: optionalPriceQuery,
+    maxPrice: optionalPriceQuery,
+  })
+  .superRefine((data, ctx) => {
+    if (
+      data.startDate &&
+      data.endDate &&
+      data.startDate.getTime() > data.endDate.getTime()
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['startDate'],
+        message: 'startDate cannot be after endDate.',
+      });
+    }
+    if (
+      data.minPrice !== undefined &&
+      data.maxPrice !== undefined &&
+      data.minPrice > data.maxPrice
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['minPrice'],
+        message: 'minPrice cannot be greater than maxPrice.',
+      });
+    }
+  });
+
+export type SearchEventsQuery = z.infer<typeof searchEventsQuerySchema>;
