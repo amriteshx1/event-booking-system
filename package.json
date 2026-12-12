@@ -16,14 +16,15 @@
     "db:migrate": "npm --workspace=@event-booking/db run migrate",
     "db:migrate:test": "npm --workspace=@event-booking/db run migrate:test",
     "db:seed": "npm --workspace=@event-booking/db run seed",
-    "dev:api": "npm --workspace=@event-booking/api run dev",
+    "db:build": "npm --workspace=@event-booking/db run build",
+    "dev:api": "npm --workspace=@event-booking/db run build && npm --workspace=@event-booking/api run dev",
     "dev:web": "npm --workspace=@event-booking/web run dev",
-    "test:api": "npm --workspace=@event-booking/api run test",
+    "test:api": "npm --workspace=@event-booking/db run build && npm --workspace=@event-booking/api run test",
     "test:web": "npm --workspace=@event-booking/web run test",
-    "test:coverage": "npm --workspace=@event-booking/api run test:coverage",
-    "typecheck": "npm --workspaces --if-present run typecheck",
-    "build": "npm --workspaces --if-present run build",
-    "test": "npm --workspaces --if-present run test"
+    "test:coverage": "npm --workspace=@event-booking/db run build && npm --workspace=@event-booking/api run test:coverage",
+    "typecheck": "npm --workspace=@event-booking/db run build && npm --workspaces --if-present run typecheck",
+    "build": "npm --workspace=@event-booking/db run build && npm --workspace=@event-booking/api run build && npm --workspace=@event-booking/web run build",
+    "test": "npm --workspace=@event-booking/db run build && npm --workspaces --if-present run test"
   },
   "devDependencies": {
     "tsx": "^4.19.3",
