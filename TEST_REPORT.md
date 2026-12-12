@@ -9,8 +9,8 @@ This report summarizes the automated test suites, code coverage, concurrency ver
 | Workspace | Runner | Test Files | Tests Passed | Database / Environment |
 | --- | --- | ---: | ---: | --- |
 | `apps/api` (`@event-booking/api`) | Vitest + Supertest | 6 | 55 / 55 | Real PostgreSQL 16 (`event_booking_test`) |
-| `apps/web` (`@event-booking/web`) | Vitest + React Testing Library | 4 | 8 / 8 | `jsdom` |
-| **Total** | **Vitest** | **10** | **63 / 63** | **100% Pass Rate** |
+| `apps/web` (`@event-booking/web`) | Vitest + React Testing Library | 5 | 9 / 9 | `jsdom` |
+| **Total** | **Vitest** | **11** | **64 / 64** | **100% Pass Rate** |
 
 ---
 
@@ -54,6 +54,7 @@ Executed with `npm run test:web`:
 
 | Test File | Tests | Key Behaviors Verified |
 | --- | ---: | --- |
+| `src/pages/__tests__/LandingPage.test.tsx` | 1 | Renders public landing page hero, auth links, and interactive ticket preview switcher + live total calculation without making unauthenticated API calls. |
 | `src/pages/__tests__/AuthPages.test.tsx` | 3 | Login submission & API `401` error banner; registration password-match validation & successful signup redirect; expired/invalid JWT cleared from `localStorage` on boot with redirect to `/login`. |
 | `src/components/__tests__/EventsDashboard.test.tsx` | 3 | `Book` button disabled when sold out (`seatsAvailable === 0`) or event already started; `BookEventDialog` exact cent-based total (`19.99 × 3 = $59.97`) and `POST /api/events/:id/book` submission; `EventsPage` initial load (`GET /api/events`) and search (`GET /api/events/search`). |
 | `src/pages/__tests__/MyBookingsPage.test.tsx` | 1 | `Cancel` button rendered only for confirmed upcoming bookings (hidden for cancelled bookings and started events); cancellation modal submits `POST /api/bookings/:id/cancel` and updates UI state. |

@@ -164,6 +164,9 @@ After running `npm run db:seed`:
 
 ## Application Screenshots
 
+### Landing Page
+![StagePass Landing Page](docs/screenshots/landing.png)
+
 ### Sign In
 ![StagePass Sign In](docs/screenshots/login.png)
 
@@ -188,7 +191,7 @@ npm run test:coverage
 ```
 
 - **Backend (`apps/api`):** 6 suites, **55 / 55 passed** against real PostgreSQL (`event_booking_test`) — **86.70% line / 97.18% function coverage** (94%–98.5% across `auth`, `events`, and `bookings` modules). Includes parallel concurrency tests for overbooking prevention and duplicate cancellation prevention.
-- **Frontend (`apps/web`):** 4 suites, **8 / 8 passed** covering login/register, expired JWT session handling, sold-out/started button guards, live total price calculation, search filtering, cancellation rules, and Admin CRUD + `409` delete conflict handling.
+- **Frontend (`apps/web`):** 5 suites, **9 / 9 passed** covering the public landing page, login/register, expired JWT session handling, sold-out/started button guards, live total price calculation, search filtering, cancellation rules, and Admin CRUD + `409` delete conflict handling.
 
 See [TEST_REPORT.md](TEST_REPORT.md) for the full test breakdown and coverage table.
 
