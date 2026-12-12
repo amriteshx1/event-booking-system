@@ -5,6 +5,7 @@ import { Toaster } from 'sonner';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { AdminEventsPage } from '@/pages/AdminEventsPage';
 import { EventsPage } from '@/pages/EventsPage';
+import { LandingPage } from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { MyBookingsPage } from '@/pages/MyBookingsPage';
 import { RegisterPage } from '@/pages/RegisterPage';
@@ -35,6 +36,12 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function HomeRoute() {
+  const { user, isLoading } = useAuth();
+  if (isLoading) return <FullPageLoader />;
+  return user ? <EventsPage /> : <LandingPage />;
+}
+
 function PublicOnly({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
   if (isLoading) return <FullPageLoader />;
@@ -63,14 +70,7 @@ export function App() {
               </PublicOnly>
             }
           />
-          <Route
-            path="/"
-            element={
-              <RequireAuth>
-                <EventsPage />
-              </RequireAuth>
-            }
-          />
+          <Route path="/" element={<HomeRoute />} />
           <Route
             path="/bookings"
             element={

@@ -1,5 +1,6 @@
 import { Ticket } from 'lucide-react';
 import * as React from 'react';
+import { Link } from 'react-router-dom';
 
 interface AuthShellProps {
   title: string;
@@ -11,14 +12,17 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
   return (
     <div className="min-h-screen bg-[#F4F6F8] lg:grid lg:grid-cols-12">
       <aside className="relative hidden overflow-hidden bg-[#0C1821] bg-boxoffice-grid p-10 text-[#F4F6F8] lg:col-span-5 lg:flex lg:flex-col lg:justify-between xl:p-12">
-        <div className="flex items-center gap-2.5">
+        <Link
+          to="/"
+          className="inline-flex w-fit items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]"
+        >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F766E] text-white shadow-xs">
             <Ticket className="h-5 w-5" />
           </span>
           <span className="font-[var(--font-display)] text-lg font-bold tracking-tight">
             StagePass
           </span>
-        </div>
+        </Link>
 
         <div className="max-w-md space-y-8">
           <div className="space-y-4">
@@ -80,14 +84,17 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
 
       <main className="flex min-h-screen flex-col justify-center px-5 py-10 sm:px-8 lg:col-span-7 lg:px-16">
         <div className="mx-auto w-full max-w-md">
-          <div className="mb-8 flex items-center gap-2.5 lg:hidden">
+          <Link
+            to="/"
+            className="mb-8 inline-flex items-center gap-2.5 rounded-lg lg:hidden"
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F766E] text-white">
               <Ticket className="h-5 w-5" />
             </span>
             <span className="font-[var(--font-display)] text-lg font-bold tracking-tight text-[#0C1821]">
               StagePass
             </span>
-          </div>
+          </Link>
 
           <div className="rounded-2xl border border-[#DCE2E8] bg-white p-7 shadow-[0_8px_30px_-16px_rgba(12,24,33,0.12)] sm:p-8">
             <div className="mb-6 space-y-1.5">
