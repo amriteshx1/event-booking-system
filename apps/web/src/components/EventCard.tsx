@@ -1,7 +1,13 @@
 import { Clock, MapPin, Ticket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { EventItem } from '@/lib/api';
-import { cn, formatCurrency, formatEventDate, isEventStarted } from '@/lib/utils';
+import {
+  cn,
+  formatCurrency,
+  formatEventDate,
+  getCategoryImage,
+  isEventStarted,
+} from '@/lib/utils';
 
 interface EventCardProps {
   event: EventItem;
@@ -16,118 +22,110 @@ export function EventCard({ event, onBook }: EventCardProps) {
   const { monthShort, dayNum, weekdayShort, timeLabel } = formatEventDate(
     event.dateTime
   );
+  const coverImage = getCategoryImage(event.category);
 
   return (
     <article
       className={cn(
-        'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DCE2E8] bg-white transition-all duration-200 ease-out',
+        'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white transition-all duration-300 ease-out',
         !disabled &&
-          'hover:-translate-y-0.5 hover:border-[#B6C4D1] hover:shadow-[0_14px_30px_-14px_rgba(12,24,33,0.16)]',
-        disabled && 'bg-[#FAFBFD]'
+          'hover:-translate-y-0.5 hover:border-[#C4C4BC] hover:shadow-[0_18px_40px_-20px_rgba(9,9,11,0.18)]',
+        disabled && 'bg-[#FAF9F6]'
       )}
     >
-      <div className="p-5">
-        <div className="flex items-start gap-4">
-          <div
+      <div>
+        {/* Editorial Photographic Poster Strip */}
+        <div className="relative h-36 w-full overflow-hidden bg-[#09090B]">
+          <img
+            src={coverImage}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
             className={cn(
-              'flex w-14 shrink-0 flex-col items-center justify-center rounded-xl border py-2 text-center',
-              disabled
-                ? 'border-[#E2E8EE] bg-[#F0F3F6] text-[#64748B]'
-                : 'border-[#DCE2E8] bg-[#F4F6F8] text-[#0C1821]'
+              'h-full w-full object-cover transition-transform duration-700 ease-out',
+              !disabled && 'group-hover:scale-[1.04]',
+              disabled && 'grayscale opacity-55'
+            )}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/85 via-[#09090B]/20 to-[#09090B]/30" />
+
+          <div className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-[#09090B] shadow-2xs tabular-nums">
+            {monthShort} {dayNum} · {weekdayShort}
+          </div>
+
+          <span
+            className={cn(
+              'absolute right-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium backdrop-blur-sm tabular-nums',
+              started
+                ? 'bg-[#09090B]/75 text-white/75'
+                : soldOut
+                  ? 'bg-[#DC2626]/90 text-white'
+                  : lowSeats
+                    ? 'bg-[#B45309]/90 text-white'
+                    : 'bg-[#09090B]/75 text-[#86EFAC]'
             )}
           >
             <span
               className={cn(
-                'font-mono text-[10px] font-semibold tracking-[0.14em]',
-                disabled ? 'text-[#788999]' : 'text-[#0F766E]'
-              )}
-            >
-              {monthShort}
-            </span>
-            <span className="mt-0.5 font-[var(--font-display)] text-2xl font-bold leading-none tabular-nums">
-              {dayNum}
-            </span>
-            <span className="mt-1 font-mono text-[10px] text-[#788999]">
-              {weekdayShort}
-            </span>
-          </div>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <p className="min-w-0 truncate font-mono text-[11px] font-medium text-[#64748B]">
-                <span className="text-[#334155]">{event.eventCode}</span>
-                <span className="mx-1 text-[#CBD5DF]">·</span>
-                <span className="capitalize">{event.category}</span>
-              </p>
-
-              <span
-                className={cn(
-                  'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold tabular-nums',
-                  started
-                    ? 'text-[#64748B]'
-                    : soldOut
-                      ? 'text-[#BE123C]'
-                      : lowSeats
-                        ? 'text-[#B45309]'
-                        : 'text-[#15803D]'
-                )}
-              >
-                <span
-                  className={cn(
-                    'h-1.5 w-1.5 rounded-full',
-                    started
-                      ? 'bg-[#94A3B8]'
-                      : soldOut
-                        ? 'bg-[#BE123C]'
-                        : lowSeats
-                          ? 'bg-[#D97706]'
-                          : 'bg-[#16A34A]'
-                  )}
-                />
-                {started
-                  ? 'Event Started'
+                'h-1.5 w-1.5 rounded-full',
+                started
+                  ? 'bg-white/50'
                   : soldOut
-                    ? 'Sold Out'
+                    ? 'bg-white'
                     : lowSeats
-                      ? `${event.seatsAvailable} left`
-                      : `${event.seatsAvailable} seats`}
-              </span>
+                      ? 'bg-[#FDE68A]'
+                      : 'bg-[#4ADE80]'
+              )}
+            />
+            {started
+              ? 'Event Started'
+              : soldOut
+                ? 'Sold Out'
+                : lowSeats
+                  ? `${event.seatsAvailable} left`
+                  : `${event.seatsAvailable} seats`}
+          </span>
+
+          <p className="absolute bottom-3 left-3.5 right-3.5 truncate font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
+            {event.eventCode} · {event.category}
+          </p>
+        </div>
+
+        {/* Event Details */}
+        <div className="p-5">
+          <h3 className="text-lg font-semibold leading-snug tracking-[-0.015em] text-[#09090B]">
+            {event.name}
+          </h3>
+
+          <dl className="mt-3 space-y-1.5 text-xs text-[#52525B]">
+            <div className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+              <dd className="truncate">{event.venue}</dd>
             </div>
-
-            <h3 className="mt-2 text-lg font-bold leading-snug tracking-[-0.015em] text-[#0C1821]">
-              {event.name}
-            </h3>
-
-            <dl className="mt-3 space-y-1.5 text-xs text-[#4B5C6B]">
-              <div className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#788999]" />
-                <dd className="truncate">{event.venue}</dd>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-[#788999]" />
-                <dd className="font-mono tabular-nums">{timeLabel}</dd>
-              </div>
-            </dl>
-          </div>
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+              <dd className="font-mono tabular-nums">{timeLabel}</dd>
+            </div>
+          </dl>
         </div>
       </div>
 
-      {/* Ticket-stub perforated tear line with side cutouts */}
-      <div className="relative flex items-center justify-between gap-4 border-t border-dashed border-[#D3DCE4] px-5 py-4">
+      {/* Perforated Admission Stub */}
+      <div className="relative flex items-center justify-between gap-4 border-t border-dashed border-[#DCDCD5] px-5 py-4">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#DCE2E8] bg-[#F4F6F8]"
+          className="pointer-events-none absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#E5E5E0] bg-[#FAF9F6]"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#DCE2E8] bg-[#F4F6F8]"
+          className="pointer-events-none absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#E5E5E0] bg-[#FAF9F6]"
         />
 
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#788999]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
             Admission
           </p>
-          <p className="font-mono text-lg font-semibold tracking-tight text-[#0C1821] tabular-nums">
+          <p className="font-mono text-lg font-semibold tracking-tight text-[#09090B] tabular-nums">
             {formatCurrency(event.ticketPrice)}
           </p>
         </div>
@@ -139,7 +137,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
           variant={disabled ? 'outline' : 'primary'}
           size="md"
         >
-          <Ticket className="h-4 w-4" />
+          <Ticket className="h-3.5 w-3.5" />
           {started ? 'Event Started' : soldOut ? 'Sold Out' : 'Book'}
         </Button>
       </div>

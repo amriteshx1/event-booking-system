@@ -12,9 +12,9 @@ import { RegisterPage } from '@/pages/RegisterPage';
 
 function FullPageLoader() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F4F6F8]">
-      <div className="flex items-center gap-2.5 text-sm font-semibold text-[#4B5C6B]">
-        <Loader2 className="h-4 w-4 animate-spin text-[#0F766E]" />
+    <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
+      <div className="flex items-center gap-2.5 text-sm font-medium text-[#52525B]">
+        <Loader2 className="h-4 w-4 animate-spin text-[#09090B]" />
         Loading StagePass...
       </div>
     </div>
@@ -94,9 +94,9 @@ export function App() {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: '#0C1821',
-            color: '#F4F6F8',
-            border: '1px solid #1E3242',
+            background: '#09090B',
+            color: '#FAF9F6',
+            border: '1px solid #27272A',
           },
         }}
       />

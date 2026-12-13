@@ -165,19 +165,19 @@ export function BookEventDialog({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DCE2E8] bg-[#F4F6F8] p-4">
-            <div className="flex items-center justify-between text-sm text-[#4B5C6B]">
+          <div className="rounded-xl border border-[#E5E5E0] bg-[#FAF9F6] p-4">
+            <div className="flex items-center justify-between text-sm text-[#52525B]">
               <span>Unit price</span>
               <span className="font-mono tabular-nums">
                 {formatCurrency(event.ticketPrice)} ×{' '}
                 {Math.max(0, ticketCount)}
               </span>
             </div>
-            <div className="mt-2 flex items-center justify-between border-t border-dashed border-[#CBD5DF] pt-2.5">
-              <span className="text-sm font-bold text-[#0C1821]">Total</span>
+            <div className="mt-2 flex items-center justify-between border-t border-dashed border-[#D6D5CE] pt-2.5">
+              <span className="text-sm font-semibold text-[#09090B]">Total</span>
               <span
                 data-testid="booking-total-price"
-                className="font-mono text-xl font-semibold text-[#0C1821] tabular-nums"
+                className="font-mono text-xl font-semibold text-[#09090B] tabular-nums"
               >
                 {formatCurrency(totalPrice)}
               </span>

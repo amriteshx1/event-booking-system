@@ -2,7 +2,6 @@ import {
   CalendarDays,
   LogOut,
   ShieldCheck,
-  Ticket,
   TicketCheck,
 } from 'lucide-react';
 import * as React from 'react';
@@ -52,20 +51,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F4F6F8] text-[#0C1821]">
-      <header className="sticky top-0 z-40 border-b border-[#DCE2E8] bg-white/88 backdrop-blur-md">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#09090B]">
+      <header className="sticky top-0 z-40 border-b border-[#E5E5E0] bg-[#FAF9F6]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-8">
             <NavLink
               to="/"
-              className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+              className="font-editorial text-2xl tracking-[-0.01em] text-[#09090B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] rounded"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E] text-white shadow-2xs">
-                <Ticket className="h-4 w-4" />
-              </span>
-              <span className="font-[var(--font-display)] text-base font-bold tracking-[-0.02em]">
-                StagePass
-              </span>
+              StagePass
             </NavLink>
 
             <nav
@@ -81,14 +75,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     end={item.end}
                     className={({ isActive }) =>
                       cn(
-                        'inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-all duration-150',
+                        'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150',
                         isActive
-                          ? 'bg-[#0C1821] text-white shadow-2xs'
-                          : 'text-[#4B5C6B] hover:bg-[#EBF0F4] hover:text-[#0C1821]'
+                          ? 'bg-[#09090B] text-white'
+                          : 'text-[#52525B] hover:bg-[#F2F1EC] hover:text-[#09090B]'
                       )
                     }
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-3.5 w-3.5" />
                     {item.label}
                   </NavLink>
                 );
@@ -99,7 +93,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             {user && (
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="text-sm font-semibold text-[#0C1821]">
+                <span className="text-sm font-medium text-[#09090B]">
                   {user.name}
                 </span>
                 {user.role === 'ADMIN' && <Badge variant="accent">Admin</Badge>}
@@ -119,7 +113,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Mobile navigation"
-          className="grid border-t border-[#EBF0F4] bg-[#F8FAFC] px-3 py-1.5 md:hidden"
+          className="grid border-t border-[#E5E5E0] bg-white px-3 py-1.5 md:hidden"
           style={{
             gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))`,
           }}
@@ -133,10 +127,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-colors',
+                    'inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium transition-colors',
                     isActive
-                      ? 'bg-[#0C1821] text-white'
-                      : 'text-[#4B5C6B] hover:bg-[#E6ECEF] hover:text-[#0C1821]'
+                      ? 'bg-[#09090B] text-white'
+                      : 'text-[#52525B] hover:bg-[#F2F1EC] hover:text-[#09090B]'
                   )
                 }
               >
@@ -148,7 +142,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {children}
       </main>
     </div>

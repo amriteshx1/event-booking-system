@@ -249,9 +249,9 @@ export function EventFormDialog({
             </div>
           ) : (
             event && (
-              <p className="rounded-lg border border-[#DCE2E8] bg-[#F4F6F8] px-3.5 py-2.5 text-xs text-[#4B5C6B] tabular-nums">
+              <p className="rounded-lg border border-[#E5E5E0] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#52525B] tabular-nums">
                 Current seats available:{' '}
-                <strong className="text-[#0C1821]">
+                <strong className="text-[#09090B]">
                   {event.seatsAvailable}
                 </strong>
                 . To increase seat capacity, use the <strong>Add Seats</strong>{' '}

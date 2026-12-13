@@ -118,9 +118,9 @@ export function AddSeatsDialog({
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#DCE2E8] bg-[#F4F6F8] px-4 py-3 text-sm tabular-nums">
-            <span className="text-[#4B5C6B]">New available capacity</span>
-            <span className="font-mono font-semibold text-[#0C1821]">
+          <div className="flex items-center justify-between rounded-xl border border-[#E5E5E0] bg-[#FAF9F6] px-4 py-3 text-sm tabular-nums">
+            <span className="text-[#52525B]">New available capacity</span>
+            <span className="font-mono font-semibold text-[#09090B]">
               {event.seatsAvailable} → {previewSeats}
             </span>
           </div>

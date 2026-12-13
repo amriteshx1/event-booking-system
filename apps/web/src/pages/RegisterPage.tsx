@@ -67,7 +67,7 @@ export function RegisterPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
+            className="flex items-start gap-2.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-sm text-[#B91C1C]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
@@ -117,7 +117,7 @@ export function RegisterPage() {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#4B5C6B] hover:text-[#0C1821]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#71717A] hover:text-[#09090B]"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -157,11 +157,11 @@ export function RegisterPage() {
           )}
         </Button>
 
-        <p className="pt-2 text-center text-sm text-[#4B5C6B]">
+        <p className="pt-2 text-center text-sm text-[#52525B]">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[#0F766E] underline-offset-4 hover:underline"
+            className="font-medium text-[#09090B] underline underline-offset-4 hover:text-[#52525B]"
           >
             Sign in
           </Link>

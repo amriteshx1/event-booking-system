@@ -71,3 +71,14 @@ export function toDateTimeLocalValue(isoString: string): string {
   const offsetMs = date.getTimezoneOffset() * 60_000;
   return new Date(date.getTime() - offsetMs).toISOString().slice(0, 16);
 }
+
+const CATEGORY_IMAGES: Record<string, string> = {
+  concert: '/images/concert.jpg',
+  conference: '/images/conference.jpg',
+  sports: '/images/sports.jpg',
+  theatre: '/images/theatre.jpg',
+};
+
+export function getCategoryImage(category: string): string {
+  return CATEGORY_IMAGES[category.trim().toLowerCase()] ?? '/images/concert.jpg';
+}
