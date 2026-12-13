@@ -102,7 +102,7 @@ export function EventFilters({
         <div
           role="group"
           aria-label="Filter by category"
-          className="inline-flex flex-wrap items-center gap-1.5"
+          className="inline-flex flex-wrap items-center gap-x-6 gap-y-2"
         >
           {CATEGORIES.map((cat) => {
             const active = values.category === cat.value;
@@ -113,10 +113,10 @@ export function EventFilters({
                 aria-pressed={active}
                 onClick={() => handleCategoryClick(cat.value)}
                 className={cn(
-                  'rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
+                  'border-b-2 pb-0.5 text-sm font-medium transition-colors duration-150',
                   active
-                    ? 'border-[#111111] bg-[#111111] text-white'
-                    : 'border-[#E5E2D9] bg-white text-[#575550] hover:border-[#111111] hover:text-[#111111]'
+                    ? 'border-[#111111] text-[#111111]'
+                    : 'border-transparent text-[#6B675D] hover:text-[#111111]'
                 )}
               >
                 {cat.label}
@@ -140,7 +140,7 @@ export function EventFilters({
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl border border-[#E5E2D9] bg-white p-4"
+        className="border-y border-[#CFCABD] py-5"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -184,8 +184,8 @@ export function EventFilters({
               <SlidersHorizontal className="h-4 w-4" />
               <span>Date & Price</span>
               {activeAdvancedCount > 0 && (
-                <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-md bg-[#111111] px-1 font-mono text-[10px] font-semibold text-white tabular-nums">
-                  {activeAdvancedCount}
+                <span className="ml-0.5 font-mono text-[11px] font-semibold tabular-nums">
+                  ({activeAdvancedCount})
                 </span>
               )}
             </Button>

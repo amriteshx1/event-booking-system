@@ -1,4 +1,4 @@
-import { AlertCircle, CalendarX2, RefreshCw } from 'lucide-react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
 import * as React from 'react';
 import { BookEventDialog } from '@/components/BookEventDialog';
 import { EventCard } from '@/components/EventCard';
@@ -84,15 +84,14 @@ export function EventsPage() {
 
   return (
     <Layout>
-      <div className="space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
-            {isFiltered ? 'Matching Events' : 'Upcoming Events'}
+      <div className="space-y-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h1 className="font-editorial text-5xl font-semibold leading-none tracking-[-0.045em] text-[#111111] sm:text-7xl">
+            {isFiltered ? 'Matching\u00A0events' : 'Upcoming\u00A0events'}
           </h1>
           {!loading && !error && (
             <p className="font-mono text-xs text-[#575550] tabular-nums">
-              Showing <strong className="text-[#111111]">{events.length}</strong>{' '}
-              {events.length === 1 ? 'event' : 'events'}
+              {events.length} {events.length === 1 ? 'listing' : 'listings'}
             </p>
           )}
         </div>
@@ -108,7 +107,7 @@ export function EventsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 border-l-2 border-[#B91C1C] bg-[#B91C1C]/5 p-5 text-sm text-[#991B1B] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -128,30 +127,28 @@ export function EventsPage() {
         {loading ? (
           <div
             aria-label="Loading events"
-            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+            className="border-t border-[#DDD8CC]"
           >
-            {Array.from({ length: 6 }).map((_, idx) => (
+            {Array.from({ length: 5 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-80 overflow-hidden rounded-xl border border-[#E5E2D9] bg-white"
+                className="grid grid-cols-[4.25rem_1fr] items-center gap-5 border-b border-[#DDD8CC] py-6 md:grid-cols-[5rem_7.5rem_1fr_9rem_8.5rem] md:gap-7"
               >
-                <div className="skeleton-shimmer h-40" />
-                <div className="p-5">
-                  <div className="skeleton-shimmer h-5 w-3/4 rounded" />
-                  <div className="skeleton-shimmer mt-3 h-3.5 w-1/2 rounded" />
-                  <div className="skeleton-shimmer mt-2 h-3.5 w-1/3 rounded" />
-                  <div className="mt-7 flex justify-between border-t border-[#ECEBE6] pt-4">
-                    <div className="skeleton-shimmer h-7 w-20 rounded" />
-                    <div className="skeleton-shimmer h-9 w-24 rounded-lg" />
-                  </div>
+                <div className="skeleton-shimmer h-14 w-12 rounded-[3px]" />
+                <div className="skeleton-shimmer hidden aspect-[4/3] rounded-[3px] md:block" />
+                <div className="space-y-2.5">
+                  <div className="skeleton-shimmer h-3 w-1/4 rounded-[2px]" />
+                  <div className="skeleton-shimmer h-6 w-3/4 rounded-[2px]" />
+                  <div className="skeleton-shimmer h-3.5 w-1/2 rounded-[2px]" />
                 </div>
+                <div className="skeleton-shimmer hidden h-9 rounded-[2px] md:block" />
+                <div className="skeleton-shimmer hidden h-9 rounded-[3px] md:block" />
               </div>
             ))}
           </div>
         ) : !error && events.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
-            <CalendarX2 className="h-9 w-9 text-[#A1A1AA]" />
-            <h2 className="mt-4 font-editorial text-xl font-semibold text-[#111111]">
+          <div className="flex flex-col items-center justify-center border-y border-[#CFCABD] px-6 py-20 text-center">
+            <h2 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-[#111111]">
               {isFiltered ? 'No events match your filters' : 'No upcoming events'}
             </h2>
             <p className="mt-1 max-w-sm text-sm text-[#52525B]">
@@ -170,7 +167,7 @@ export function EventsPage() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="border-t border-[#111111]">
             {events.map((event) => (
               <EventCard
                 key={event.id}

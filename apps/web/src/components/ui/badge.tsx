@@ -2,17 +2,21 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
+/**
+ * Badges are plain typographic labels: no filled pill, no tinted background.
+ * Status is carried by type weight and (sparingly) text colour only.
+ */
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-medium',
+  'inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium',
   {
     variants: {
       variant: {
-        neutral: 'bg-[#EFEDE7] text-[#3F3F46]',
-        mono: 'border border-[#E5E2D9] bg-[#F7F6F2] font-mono text-[#27272A]',
-        success: 'bg-[#ECFDF5] text-[#15803D]',
-        warning: 'bg-[#FEF3C7] text-[#B45309]',
-        danger: 'bg-[#FEF2F2] text-[#DC2626]',
-        accent: 'bg-[#111111] text-white',
+        neutral: 'text-[#6B675D]',
+        mono: 'font-mono tracking-tight text-[#3A3830]',
+        success: 'text-[#15803D]',
+        warning: 'text-[#B45309]',
+        danger: 'text-[#B91C1C]',
+        accent: 'border-b border-[#111111] font-mono uppercase tracking-[0.08em] text-[#111111]',
       },
     },
     defaultVariants: {

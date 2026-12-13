@@ -1,12 +1,4 @@
-import {
-  AlertCircle,
-  Clock,
-  Loader2,
-  MapPin,
-  RefreshCw,
-  Ticket,
-  XCircle,
-} from 'lucide-react';
+import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
 import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -101,17 +93,17 @@ export function MyBookingsPage() {
 
   return (
     <Layout>
-      <div className="space-y-6">
+      <div className="space-y-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
-            My Bookings
+          <h1 className="font-editorial text-5xl font-semibold leading-none tracking-[-0.045em] text-[#111111] sm:text-7xl">
+            My&nbsp;bookings
           </h1>
 
           {!loading && bookings.length > 0 && (
             <div
               role="tablist"
               aria-label="Filter bookings by status"
-              className="inline-flex rounded-lg border border-[#E5E2D9] bg-white p-1"
+              className="inline-flex items-center gap-6"
             >
               {(
                 [
@@ -127,10 +119,10 @@ export function MyBookingsPage() {
                   aria-selected={statusFilter === tab.id}
                   onClick={() => setStatusFilter(tab.id)}
                   className={cn(
-                    'rounded-md px-3 py-1.5 text-xs font-medium transition-colors tabular-nums',
+                    'border-b-2 pb-0.5 text-sm font-medium tabular-nums transition-colors duration-150',
                     statusFilter === tab.id
-                      ? 'bg-[#111111] text-white'
-                      : 'text-[#575550] hover:text-[#111111]'
+                      ? 'border-[#111111] text-[#111111]'
+                      : 'border-transparent text-[#6B675D] hover:text-[#111111]'
                   )}
                 >
                   {tab.label}
@@ -143,7 +135,7 @@ export function MyBookingsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 border-l-2 border-[#B91C1C] bg-[#B91C1C]/5 p-5 text-sm text-[#991B1B] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -157,21 +149,27 @@ export function MyBookingsPage() {
         )}
 
         {loading ? (
-          <div aria-label="Loading bookings" className="space-y-4">
+          <div aria-label="Loading bookings" className="border-t border-[#DDD8CC]">
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="skeleton-shimmer h-36 rounded-xl border border-[#E5E2D9]"
-              />
+                className="grid grid-cols-[4.25rem_1fr] items-center gap-5 border-b border-[#DDD8CC] py-6"
+              >
+                <div className="skeleton-shimmer h-14 w-12 rounded-[3px]" />
+                <div className="space-y-2.5">
+                  <div className="skeleton-shimmer h-3 w-1/4 rounded-[2px]" />
+                  <div className="skeleton-shimmer h-6 w-2/3 rounded-[2px]" />
+                  <div className="skeleton-shimmer h-3.5 w-1/2 rounded-[2px]" />
+                </div>
+              </div>
             ))}
           </div>
         ) : !error && bookings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
-            <Ticket className="h-9 w-9 text-[#A1A1AA]" />
-            <h2 className="mt-4 font-editorial text-xl font-semibold text-[#111111]">
+          <div className="flex flex-col items-start border-y border-[#CFCABD] py-16">
+            <h2 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-[#111111]">
               No bookings yet
             </h2>
-            <p className="mt-1 max-w-sm text-sm text-[#575550]">
+            <p className="mt-1.5 max-w-sm text-sm text-[#575550]">
               Browse upcoming concerts, conferences, sports, and theatre shows
               to reserve your seats.
             </p>
@@ -180,11 +178,11 @@ export function MyBookingsPage() {
             </Button>
           </div>
         ) : visibleBookings.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-12 text-center text-sm text-[#575550]">
+          <p className="border-y border-[#CFCABD] py-12 text-sm text-[#575550]">
             No {statusFilter} bookings found.
-          </div>
+          </p>
         ) : (
-          <div className="space-y-4">
+          <div className="border-t border-[#111111]">
             {visibleBookings.map((booking) => {
               const eventDate = formatEventDate(booking.event.dateTime);
               const bookedDate = formatEventDate(booking.bookedAt);
@@ -192,95 +190,63 @@ export function MyBookingsPage() {
               const canCancel = booking.status === 'confirmed' && !eventStarted;
               const isCancelled = booking.status === 'cancelled';
 
+              const statusLabel = isCancelled
+                ? 'Cancelled'
+                : eventStarted
+                  ? 'Confirmed · Started'
+                  : 'Confirmed';
+
               return (
                 <article
                   key={booking.id}
-                  className={cn(
-                    'flex flex-col overflow-hidden rounded-xl border border-[#E5E2D9] bg-white transition-colors duration-150 sm:flex-row',
-                    isCancelled && 'bg-[#FAF9F6] opacity-75'
-                  )}
+                  className="grid grid-cols-[4.25rem_1fr] items-start gap-x-5 gap-y-4 border-b border-[#DDD8CC] py-6 md:grid-cols-[5rem_1fr_12rem_auto] md:items-center md:gap-x-7"
                 >
-                  <div
-                    className={cn(
-                      'flex items-center justify-between gap-4 px-5 py-4 sm:w-28 sm:shrink-0 sm:flex-col sm:justify-center sm:gap-1 sm:px-4 sm:py-5',
-                      isCancelled
-                        ? 'bg-[#ECEAE3] text-[#575550]'
-                        : 'bg-[#111111] text-white'
-                    )}
-                  >
-                    <div className="flex items-baseline gap-2 sm:flex-col sm:items-center sm:gap-0">
-                      <span
-                        className={cn(
-                          'font-mono text-[10px] font-medium tracking-[0.16em]',
-                          isCancelled ? 'text-[#75726B]' : 'text-white/60'
-                        )}
-                      >
-                        {eventDate.monthShort}
-                      </span>
-                      <span className="font-mono text-3xl font-semibold leading-none sm:mt-1 sm:text-4xl tabular-nums">
-                        {eventDate.dayNum}
-                      </span>
-                    </div>
-                    <span
-                      className={cn(
-                        'font-mono text-[10px] tabular-nums',
-                        isCancelled ? 'text-[#75726B]' : 'text-white/50'
-                      )}
-                    >
+                  <div className={cn('leading-none', isCancelled && 'opacity-45')}>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B675D]">
+                      {eventDate.monthShort}
+                    </p>
+                    <p className="mt-1 font-editorial text-[44px] font-semibold tracking-[-0.04em] tabular-nums text-[#111111]">
+                      {eventDate.dayNum}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-[#6B675D] tabular-nums">
                       {eventDate.yearNum}
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="min-w-0 flex-1 space-y-2 p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#75726B]">
-                        <span className="font-medium text-[#111111]">
-                          {booking.event.eventCode}
-                        </span>
-                        <span className="mx-1.5 text-[#D6D3C9]">·</span>
-                        <span>{booking.event.category}</span>
-                      </p>
-
-                      <span
-                        className={cn(
-                          'rounded-md px-2 py-0.5 text-[11px] font-medium',
-                          isCancelled
-                            ? 'bg-[#F3F1EB] text-[#75726B]'
-                            : eventStarted
-                              ? 'bg-[#FEF3C7] text-[#92400E]'
-                              : 'bg-[#DCFCE7] text-[#166534]'
-                        )}
-                      >
-                        {isCancelled
-                          ? 'Cancelled'
-                          : eventStarted
-                            ? 'Confirmed · Started'
-                            : 'Confirmed'}
-                      </span>
-                    </div>
-
+                  <div className={cn('min-w-0', isCancelled && 'opacity-60')}>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#6B675D]">
+                      {booking.event.category} · {booking.event.eventCode}
+                    </p>
                     <h2
                       title={booking.event.name}
-                      className="line-clamp-2 text-lg font-semibold tracking-[-0.02em] text-[#111111]"
+                      className={cn(
+                        'mt-1 line-clamp-2 text-xl font-semibold leading-tight tracking-[-0.025em] text-[#111111] sm:text-2xl',
+                        isCancelled && 'line-through decoration-1'
+                      )}
                     >
                       {booking.event.name}
                     </h2>
-
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-[#575550]">
-                      <span
-                        title={booking.event.venue}
-                        className="inline-flex max-w-full items-center gap-1.5 truncate"
-                      >
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
-                        <span className="truncate">{booking.event.venue}</span>
-                      </span>
-                      <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs tabular-nums">
-                        <Clock className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
+                    <p className="mt-1 truncate text-sm text-[#575550]">
+                      {booking.event.venue}
+                      <span className="mx-1.5 text-[#B8B3A6]">/</span>
+                      <span className="font-mono text-xs tabular-nums">
                         {eventDate.timeLabel}
                       </span>
-                    </div>
-
-                    <p className="pt-0.5 text-xs text-[#75726B] tabular-nums">
+                    </p>
+                    <p className="mt-2 font-mono text-[11px] text-[#6B675D] tabular-nums">
+                      <span
+                        className={cn(
+                          'font-semibold',
+                          isCancelled
+                            ? 'text-[#6B675D]'
+                            : eventStarted
+                              ? 'text-[#B45309]'
+                              : 'text-[#15803D]'
+                        )}
+                      >
+                        {statusLabel}
+                      </span>
+                      <span className="mx-1.5 text-[#B8B3A6]">/</span>
                       Booked {bookedDate.fullLabel}
                       {booking.cancelledAt
                         ? ` · Cancelled ${formatEventDate(booking.cancelledAt).fullLabel}`
@@ -288,28 +254,37 @@ export function MyBookingsPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-4 border-t border-[#EAE7DF] px-5 py-4 sm:w-52 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0 sm:px-5 sm:py-5">
-                    <div className="sm:text-right">
-                      <p className="font-mono text-xs text-[#575550] tabular-nums">
-                        {booking.tickets}{' '}
-                        {booking.tickets === 1 ? 'ticket' : 'tickets'} ×{' '}
-                        {formatCurrency(booking.unitPrice)}
-                      </p>
-                      <p className="mt-0.5 font-mono text-xl font-semibold text-[#111111] tabular-nums">
-                        {formatCurrency(booking.totalPrice)}
-                      </p>
-                    </div>
+                  <div
+                    className={cn(
+                      'col-start-2 md:col-start-auto md:text-right',
+                      isCancelled && 'opacity-60'
+                    )}
+                  >
+                    <p className="font-mono text-xs text-[#575550] tabular-nums">
+                      {booking.tickets}{' '}
+                      {booking.tickets === 1 ? 'ticket' : 'tickets'} ×{' '}
+                      {formatCurrency(booking.unitPrice)}
+                    </p>
+                    <p
+                      className={cn(
+                        'mt-0.5 font-mono text-xl font-semibold tabular-nums text-[#111111]',
+                        isCancelled && 'line-through decoration-1'
+                      )}
+                    >
+                      {formatCurrency(booking.totalPrice)}
+                    </p>
+                  </div>
 
+                  <div className="col-start-2 min-h-9 md:col-start-auto md:w-24 md:text-right">
                     {canCancel && (
                       <Button
                         variant="destructiveOutline"
-                        size="sm"
+                        size="md"
                         onClick={() => {
                           setCancelError(null);
                           setBookingToCancel(booking);
                         }}
                       >
-                        <XCircle className="h-3.5 w-3.5" />
                         Cancel
                       </Button>
                     )}
@@ -351,7 +326,7 @@ export function MyBookingsPage() {
           {cancelError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-[#F5C2CE] bg-[#FFF1F4] px-3.5 py-2.5 text-sm text-[#9F1239]"
+              className="flex items-start gap-2.5 border-l-2 border-[#B91C1C] bg-[#B91C1C]/5 px-3.5 py-2.5 text-sm text-[#991B1B]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{cancelError}</span>

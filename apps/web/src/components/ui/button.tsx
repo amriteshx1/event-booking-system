@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F6F2] disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F6F2] disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98]',
   {
     variants: {
       variant: {
@@ -13,13 +13,13 @@ const buttonVariants = cva(
         light: 'bg-white text-[#111111] hover:bg-[#F3F2EE]',
         secondary: 'bg-[#EFEDE7] text-[#111111] hover:bg-[#E4E1D9]',
         outline:
-          'border border-[#D8D4CA] bg-white text-[#111111] hover:border-[#111111] hover:bg-[#F7F6F2]',
+          'border border-[#111111]/25 bg-transparent text-[#111111] hover:border-[#111111]',
         outlineLight:
           'border border-white/25 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/18',
-        ghost: 'text-[#57554F] hover:bg-[#EFEDE7] hover:text-[#111111]',
+        ghost: 'text-[#57554F] hover:text-[#111111]',
         destructive: 'bg-[#DC2626] text-white hover:bg-[#B91C1C]',
         destructiveOutline:
-          'border border-[#FECACA] bg-white text-[#DC2626] hover:bg-[#FEF2F2]',
+          'border border-[#B91C1C]/30 bg-transparent text-[#B91C1C] hover:border-[#B91C1C]',
       },
       size: {
         sm: 'h-8 px-3 text-xs',

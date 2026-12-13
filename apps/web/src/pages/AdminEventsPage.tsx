@@ -104,8 +104,8 @@ export function AdminEventsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
-              Event Inventory
+            <h1 className="font-editorial text-5xl font-semibold leading-none tracking-[-0.045em] text-[#111111] sm:text-7xl">
+              Event&nbsp;inventory
             </h1>
             {!loading && !error && events.length > 0 && (
               <p className="mt-1.5 font-mono text-xs text-[#575550] tabular-nums">
@@ -124,7 +124,7 @@ export function AdminEventsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 border-l-2 border-[#B91C1C] bg-[#B91C1C]/5 p-5 text-sm text-[#991B1B] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -147,8 +147,8 @@ export function AdminEventsPage() {
             ))}
           </div>
         ) : !error && events.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
-            <h2 className="font-editorial text-xl font-semibold text-[#111111]">
+          <div className="border-y border-[#CFCABD] py-16">
+            <h2 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-[#111111]">
               No events yet
             </h2>
             <p className="mt-1 text-sm text-[#575550]">
@@ -160,20 +160,20 @@ export function AdminEventsPage() {
             </Button>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-[#E5E2D9] bg-white">
+          <div className="border-t border-[#111111]">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E5E2D9] bg-[#FAF9F6] text-[11px] font-medium uppercase tracking-[0.08em] text-[#75726B]">
-                    <th className="px-5 py-3.5">Event</th>
-                    <th className="px-4 py-3.5">Category</th>
-                    <th className="px-4 py-3.5">Date & Time</th>
-                    <th className="px-4 py-3.5 text-right">Price</th>
-                    <th className="px-4 py-3.5 text-right">Seats</th>
-                    <th className="px-5 py-3.5 text-right">Actions</th>
+                  <tr className="border-b border-[#CFCABD] font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#6B675D]">
+                    <th className="py-3.5 pl-0 pr-3">Event</th>
+                    <th className="px-3 py-3.5">Category</th>
+                    <th className="px-3 py-3.5">Date & Time</th>
+                    <th className="px-3 py-3.5 text-right">Price</th>
+                    <th className="px-3 py-3.5 text-right">Seats</th>
+                    <th className="py-3.5 pl-3 pr-0 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F1EC]">
+                <tbody className="divide-y divide-[#DDD8CC]">
                   {events.map((event) => {
                     const started = isEventStarted(event.dateTime);
                     const { fullLabel } = formatEventDate(event.dateTime);
@@ -181,9 +181,9 @@ export function AdminEventsPage() {
                     return (
                       <tr
                         key={event.id}
-                        className="transition-colors hover:bg-[#FAF9F6]"
+                        className="transition-colors hover:bg-white/60"
                       >
-                        <td className="max-w-[260px] px-5 py-4">
+                        <td className="max-w-[240px] py-4 pl-0 pr-3">
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="mono">{event.eventCode}</Badge>
                             {started && <Badge variant="neutral">Past</Badge>}
@@ -202,21 +202,21 @@ export function AdminEventsPage() {
                           </p>
                         </td>
 
-                        <td className="px-4 py-4">
+                        <td className="px-3 py-4">
                           <Badge variant="neutral" className="capitalize">
                             {event.category}
                           </Badge>
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-[#52525B] tabular-nums">
+                        <td className="whitespace-nowrap px-3 py-4 font-mono text-xs text-[#52525B] tabular-nums">
                           {fullLabel}
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-right font-mono font-semibold text-[#09090B] tabular-nums">
+                        <td className="whitespace-nowrap px-3 py-4 text-right font-mono font-semibold text-[#09090B] tabular-nums">
                           {formatCurrency(event.ticketPrice)}
                         </td>
 
-                        <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">
+                        <td className="whitespace-nowrap px-3 py-4 text-right tabular-nums">
                           {event.seatsAvailable === 0 ? (
                             <Badge variant="danger">0 (Sold Out)</Badge>
                           ) : (
@@ -226,7 +226,7 @@ export function AdminEventsPage() {
                           )}
                         </td>
 
-                        <td className="whitespace-nowrap px-5 py-4 text-right">
+                        <td className="whitespace-nowrap py-4 pl-3 pr-0 text-right">
                           <div className="inline-flex items-center gap-1.5">
                             <Button
                               variant="outline"
