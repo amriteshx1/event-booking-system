@@ -24,17 +24,18 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
 
         <Link
           to="/"
-          className="relative z-10 inline-flex w-fit font-editorial text-2xl tracking-[-0.01em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
+          className="relative z-10 inline-flex w-fit items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
-          StagePass
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FF4D1C]" />
+          <span className="font-editorial text-xl font-bold tracking-[-0.03em] text-white">
+            StagePass
+          </span>
         </Link>
 
-        <div className="relative z-10 max-w-md space-y-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">
-            Live Box Office
-          </p>
-          <h1 className="font-editorial text-5xl font-normal leading-[0.98] tracking-[-0.02em] text-white">
-            Your seats are <span className="italic text-[#E4E4DC]">waiting.</span>
+        <div className="relative z-10 max-w-md space-y-4">
+          <p className="font-mono text-xs text-[#FF4D1C]">Live Box Office</p>
+          <h1 className="font-editorial text-5xl font-bold leading-[0.96] tracking-[-0.04em] text-white">
+            Your seats are waiting.
           </h1>
           <p className="text-sm leading-relaxed text-white/75">
             Concerts, conferences, sports, and theatre — real-time seat counts,
@@ -53,14 +54,17 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
         <div className="mx-auto w-full max-w-md">
           <Link
             to="/"
-            className="mb-8 inline-block font-editorial text-2xl text-[#09090B] lg:hidden"
+            className="mb-8 inline-flex items-center gap-2 lg:hidden"
           >
-            StagePass
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF4D1C]" />
+            <span className="font-editorial text-xl font-bold tracking-[-0.03em] text-[#111111]">
+              StagePass
+            </span>
           </Link>
 
-          <div className="rounded-2xl border border-[#E5E5E0] bg-white p-7 shadow-[0_12px_40px_-24px_rgba(9,9,11,0.14)] sm:p-9">
+          <div className="rounded-2xl border border-[#E5E2D9] bg-white p-7 shadow-[0_12px_40px_-24px_rgba(17,17,17,0.14)] sm:p-9">
             <div className="mb-6 space-y-1.5">
-              <h2 className="font-editorial text-3xl font-normal tracking-[-0.015em] text-[#09090B]">
+              <h2 className="font-editorial text-3xl font-bold tracking-[-0.03em] text-[#111111]">
                 {title}
               </h2>
               <p className="text-sm text-[#52525B]">{subtitle}</p>

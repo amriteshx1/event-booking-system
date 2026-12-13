@@ -104,10 +104,10 @@ export function MyBookingsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#71717A]">
+            <p className="font-mono text-xs font-medium text-[#FF4D1C]">
               Your Passes
             </p>
-            <h1 className="mt-1 font-editorial text-4xl font-normal tracking-[-0.02em] text-[#09090B] sm:text-5xl">
+            <h1 className="mt-1 font-editorial text-4xl font-bold tracking-[-0.035em] text-[#111111] sm:text-5xl">
               My Bookings
             </h1>
           </div>

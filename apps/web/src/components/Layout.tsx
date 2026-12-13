@@ -57,9 +57,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-8">
             <NavLink
               to="/"
-              className="font-editorial text-2xl tracking-[-0.01em] text-[#09090B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] rounded"
+              className="inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D1C]"
             >
-              StagePass
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FF4D1C]" />
+              <span className="font-editorial text-xl font-bold tracking-[-0.03em] text-[#111111]">
+                StagePass
+              </span>
             </NavLink>
 
             <nav

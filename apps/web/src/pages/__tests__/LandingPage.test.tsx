@@ -18,7 +18,7 @@ describe('LandingPage', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /every room worth being in/i,
+        name: /live nights/i,
       })
     ).toBeInTheDocument();
 

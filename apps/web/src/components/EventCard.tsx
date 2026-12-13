@@ -134,7 +134,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
           type="button"
           onClick={() => onBook(event)}
           disabled={disabled}
-          variant={disabled ? 'outline' : 'primary'}
+          variant={disabled ? 'outline' : 'accent'}
           size="md"
         >
           <Ticket className="h-3.5 w-3.5" />
