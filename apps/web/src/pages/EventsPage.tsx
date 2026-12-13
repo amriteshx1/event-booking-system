@@ -86,17 +86,12 @@ export function EventsPage() {
     <Layout>
       <div className="space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-medium text-[#FF4D1C]">
-              Box Office
-            </p>
-            <h1 className="mt-1 font-editorial text-4xl font-bold tracking-[-0.035em] text-[#111111] sm:text-5xl">
-              {isFiltered ? 'Matching Events' : 'Upcoming Events'}
-            </h1>
-          </div>
+          <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
+            {isFiltered ? 'Matching Events' : 'Upcoming Events'}
+          </h1>
           {!loading && !error && (
-            <p className="font-mono text-xs text-[#52525B] tabular-nums">
-              Showing <strong className="text-[#09090B]">{events.length}</strong>{' '}
+            <p className="font-mono text-xs text-[#575550] tabular-nums">
+              Showing <strong className="text-[#111111]">{events.length}</strong>{' '}
               {events.length === 1 ? 'event' : 'events'}
             </p>
           )}
@@ -113,7 +108,7 @@ export function EventsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -138,25 +133,25 @@ export function EventsPage() {
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-80 animate-pulse overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white"
+                className="h-80 animate-pulse overflow-hidden rounded-xl border border-[#E5E2D9] bg-white"
               >
-                <div className="h-36 bg-[#ECEBE6]" />
+                <div className="h-40 bg-[#ECEBE6]" />
                 <div className="p-5">
                   <div className="h-5 w-3/4 rounded bg-[#ECEBE6]" />
                   <div className="mt-3 h-3.5 w-1/2 rounded bg-[#F2F1EC]" />
                   <div className="mt-2 h-3.5 w-1/3 rounded bg-[#F2F1EC]" />
-                  <div className="mt-8 flex justify-between border-t border-dashed border-[#ECEBE6] pt-4">
+                  <div className="mt-7 flex justify-between border-t border-[#ECEBE6] pt-4">
                     <div className="h-7 w-20 rounded bg-[#ECEBE6]" />
-                    <div className="h-9 w-24 rounded-full bg-[#ECEBE6]" />
+                    <div className="h-9 w-24 rounded-lg bg-[#ECEBE6]" />
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : !error && events.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
             <CalendarX2 className="h-9 w-9 text-[#A1A1AA]" />
-            <h2 className="mt-4 font-editorial text-2xl font-normal text-[#09090B]">
+            <h2 className="mt-4 font-editorial text-xl font-semibold text-[#111111]">
               {isFiltered ? 'No events match your filters' : 'No upcoming events'}
             </h2>
             <p className="mt-1 max-w-sm text-sm text-[#52525B]">

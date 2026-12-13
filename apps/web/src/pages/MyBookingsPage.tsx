@@ -103,20 +103,15 @@ export function MyBookingsPage() {
     <Layout>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-medium text-[#FF4D1C]">
-              Your Passes
-            </p>
-            <h1 className="mt-1 font-editorial text-4xl font-bold tracking-[-0.035em] text-[#111111] sm:text-5xl">
-              My Bookings
-            </h1>
-          </div>
+          <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
+            My Bookings
+          </h1>
 
           {!loading && bookings.length > 0 && (
             <div
               role="tablist"
               aria-label="Filter bookings by status"
-              className="inline-flex rounded-full border border-[#E5E5E0] bg-white p-1"
+              className="inline-flex rounded-lg border border-[#E5E2D9] bg-white p-1"
             >
               {(
                 [
@@ -132,10 +127,10 @@ export function MyBookingsPage() {
                   aria-selected={statusFilter === tab.id}
                   onClick={() => setStatusFilter(tab.id)}
                   className={cn(
-                    'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors tabular-nums',
+                    'rounded-md px-3 py-1.5 text-xs font-medium transition-colors tabular-nums',
                     statusFilter === tab.id
-                      ? 'bg-[#09090B] text-white'
-                      : 'text-[#52525B] hover:text-[#09090B]'
+                      ? 'bg-[#111111] text-white'
+                      : 'text-[#575550] hover:text-[#111111]'
                   )}
                 >
                   {tab.label}
@@ -148,7 +143,7 @@ export function MyBookingsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -166,17 +161,17 @@ export function MyBookingsPage() {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-36 animate-pulse rounded-2xl border border-[#E5E5E0] bg-white p-5"
+                className="h-36 animate-pulse rounded-xl border border-[#E5E2D9] bg-white p-5"
               />
             ))}
           </div>
         ) : !error && bookings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
             <Ticket className="h-9 w-9 text-[#A1A1AA]" />
-            <h2 className="mt-4 font-editorial text-2xl font-normal text-[#09090B]">
+            <h2 className="mt-4 font-editorial text-xl font-semibold text-[#111111]">
               No bookings yet
             </h2>
-            <p className="mt-1 max-w-sm text-sm text-[#52525B]">
+            <p className="mt-1 max-w-sm text-sm text-[#575550]">
               Browse upcoming concerts, conferences, sports, and theatre shows
               to reserve your seats.
             </p>
@@ -185,7 +180,7 @@ export function MyBookingsPage() {
             </Button>
           </div>
         ) : visibleBookings.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D6D5CE] bg-white px-6 py-12 text-center text-sm text-[#52525B]">
+          <div className="rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-12 text-center text-sm text-[#575550]">
             No {statusFilter} bookings found.
           </div>
         ) : (
@@ -201,73 +196,61 @@ export function MyBookingsPage() {
                 <article
                   key={booking.id}
                   className={cn(
-                    'relative flex flex-col overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white transition-all duration-150 sm:flex-row',
+                    'flex flex-col overflow-hidden rounded-xl border border-[#E5E2D9] bg-white transition-colors duration-150 sm:flex-row',
                     isCancelled && 'bg-[#FAF9F6] opacity-75'
                   )}
                 >
-                  {/* Left Obsidian Date Stub */}
                   <div
                     className={cn(
                       'flex items-center justify-between gap-4 px-5 py-4 sm:w-28 sm:shrink-0 sm:flex-col sm:justify-center sm:gap-1 sm:px-4 sm:py-5',
                       isCancelled
-                        ? 'bg-[#ECEBE6] text-[#52525B]'
-                        : 'bg-[#09090B] text-white'
+                        ? 'bg-[#ECEAE3] text-[#575550]'
+                        : 'bg-[#111111] text-white'
                     )}
                   >
                     <div className="flex items-baseline gap-2 sm:flex-col sm:items-center sm:gap-0">
                       <span
                         className={cn(
-                          'font-mono text-[10px] font-medium tracking-[0.18em]',
-                          isCancelled ? 'text-[#71717A]' : 'text-white/60'
+                          'font-mono text-[10px] font-medium tracking-[0.16em]',
+                          isCancelled ? 'text-[#75726B]' : 'text-white/60'
                         )}
                       >
                         {eventDate.monthShort}
                       </span>
-                      <span className="font-editorial text-3xl font-normal leading-none sm:mt-1 sm:text-4xl tabular-nums">
+                      <span className="font-mono text-3xl font-semibold leading-none sm:mt-1 sm:text-4xl tabular-nums">
                         {eventDate.dayNum}
                       </span>
                     </div>
                     <span
                       className={cn(
                         'font-mono text-[10px] tabular-nums',
-                        isCancelled ? 'text-[#71717A]' : 'text-white/50'
+                        isCancelled ? 'text-[#75726B]' : 'text-white/50'
                       )}
                     >
                       {eventDate.yearNum}
                     </span>
                   </div>
 
-                  {/* Pass body */}
                   <div className="min-w-0 flex-1 space-y-2 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-                        <span className="font-medium text-[#27272A]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#75726B]">
+                        <span className="font-medium text-[#111111]">
                           {booking.event.eventCode}
                         </span>
-                        <span className="mx-1.5 text-[#D4D4D8]">·</span>
+                        <span className="mx-1.5 text-[#D6D3C9]">·</span>
                         <span>{booking.event.category}</span>
                       </p>
 
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1.5 font-mono text-[11px] font-medium',
+                          'rounded-md px-2 py-0.5 text-[11px] font-medium',
                           isCancelled
-                            ? 'text-[#71717A]'
+                            ? 'bg-[#F3F1EB] text-[#75726B]'
                             : eventStarted
-                              ? 'text-[#B45309]'
-                              : 'text-[#15803D]'
+                              ? 'bg-[#FEF3C7] text-[#92400E]'
+                              : 'bg-[#DCFCE7] text-[#166534]'
                         )}
                       >
-                        <span
-                          className={cn(
-                            'h-1.5 w-1.5 rounded-full',
-                            isCancelled
-                              ? 'bg-[#A1A1AA]'
-                              : eventStarted
-                                ? 'bg-[#D97706]'
-                                : 'bg-[#16A34A]'
-                          )}
-                        />
                         {isCancelled
                           ? 'Cancelled'
                           : eventStarted
@@ -276,22 +259,22 @@ export function MyBookingsPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-semibold tracking-[-0.015em] text-[#09090B]">
+                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#111111]">
                       {booking.event.name}
                     </h2>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-[#52525B]">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-[#575550]">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#71717A]" />
+                        <MapPin className="h-3.5 w-3.5 text-[#86837C]" />
                         {booking.event.venue}
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums">
-                        <Clock className="h-3.5 w-3.5 text-[#71717A]" />
+                        <Clock className="h-3.5 w-3.5 text-[#86837C]" />
                         {eventDate.timeLabel}
                       </span>
                     </div>
 
-                    <p className="pt-0.5 text-xs text-[#71717A] tabular-nums">
+                    <p className="pt-0.5 text-xs text-[#75726B] tabular-nums">
                       Booked {bookedDate.fullLabel}
                       {booking.cancelledAt
                         ? ` · Cancelled ${formatEventDate(booking.cancelledAt).fullLabel}`
@@ -299,24 +282,14 @@ export function MyBookingsPage() {
                     </p>
                   </div>
 
-                  {/* Right admission & cancel stub with perforated seam */}
-                  <div className="relative flex flex-row items-center justify-between gap-4 border-t border-dashed border-[#DCDCD5] px-5 py-4 sm:w-52 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0 sm:px-5 sm:py-5">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none hidden sm:block absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#E5E5E0] bg-[#FAF9F6]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none hidden sm:block absolute -bottom-2.5 -left-2.5 h-5 w-5 rounded-full border border-[#E5E5E0] bg-[#FAF9F6]"
-                    />
-
+                  <div className="flex flex-row items-center justify-between gap-4 border-t border-[#EAE7DF] px-5 py-4 sm:w-52 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-l sm:border-t-0 sm:px-5 sm:py-5">
                     <div className="sm:text-right">
-                      <p className="font-mono text-xs text-[#52525B] tabular-nums">
+                      <p className="font-mono text-xs text-[#575550] tabular-nums">
                         {booking.tickets}{' '}
                         {booking.tickets === 1 ? 'ticket' : 'tickets'} ×{' '}
                         {formatCurrency(booking.unitPrice)}
                       </p>
-                      <p className="mt-0.5 font-mono text-xl font-semibold text-[#09090B] tabular-nums">
+                      <p className="mt-0.5 font-mono text-xl font-semibold text-[#111111] tabular-nums">
                         {formatCurrency(booking.totalPrice)}
                       </p>
                     </div>

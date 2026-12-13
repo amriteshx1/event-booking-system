@@ -27,56 +27,43 @@ export function EventCard({ event, onBook }: EventCardProps) {
   return (
     <article
       className={cn(
-        'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white transition-all duration-300 ease-out',
+        'group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[#E5E2D9] bg-white transition-[border-color,box-shadow] duration-200 ease-out',
         !disabled &&
-          'hover:-translate-y-0.5 hover:border-[#C4C4BC] hover:shadow-[0_18px_40px_-20px_rgba(9,9,11,0.18)]',
+          'hover:border-[#C7C3B8] hover:shadow-[0_14px_30px_-18px_rgba(17,17,17,0.18)]',
         disabled && 'bg-[#FAF9F6]'
       )}
     >
       <div>
-        {/* Editorial Photographic Poster Strip */}
-        <div className="relative h-36 w-full overflow-hidden bg-[#09090B]">
+        <div className="relative h-40 w-full overflow-hidden bg-[#111111]">
           <img
             src={coverImage}
             alt=""
             aria-hidden="true"
             loading="lazy"
             className={cn(
-              'h-full w-full object-cover transition-transform duration-700 ease-out',
-              !disabled && 'group-hover:scale-[1.04]',
+              'h-full w-full object-cover transition-transform duration-500 ease-out',
+              !disabled && 'group-hover:scale-[1.03]',
               disabled && 'grayscale opacity-55'
             )}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/85 via-[#09090B]/20 to-[#09090B]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-[#111111]/20 to-[#111111]/25" />
 
-          <div className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-[#09090B] shadow-2xs tabular-nums">
+          <div className="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 font-mono text-[11px] font-medium text-[#111111] shadow-2xs tabular-nums">
             {monthShort} {dayNum} · {weekdayShort}
           </div>
 
           <span
             className={cn(
-              'absolute right-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium backdrop-blur-sm tabular-nums',
+              'absolute right-3 top-3 rounded-md px-2 py-0.5 font-mono text-[11px] font-medium backdrop-blur-sm tabular-nums',
               started
-                ? 'bg-[#09090B]/75 text-white/75'
+                ? 'bg-[#111111]/80 text-white/75'
                 : soldOut
-                  ? 'bg-[#DC2626]/90 text-white'
+                  ? 'bg-[#DC2626]/95 text-white'
                   : lowSeats
-                    ? 'bg-[#B45309]/90 text-white'
-                    : 'bg-[#09090B]/75 text-[#86EFAC]'
+                    ? 'bg-[#B45309]/95 text-white'
+                    : 'bg-[#111111]/80 text-white'
             )}
           >
-            <span
-              className={cn(
-                'h-1.5 w-1.5 rounded-full',
-                started
-                  ? 'bg-white/50'
-                  : soldOut
-                    ? 'bg-white'
-                    : lowSeats
-                      ? 'bg-[#FDE68A]'
-                      : 'bg-[#4ADE80]'
-              )}
-            />
             {started
               ? 'Event Started'
               : soldOut
@@ -86,46 +73,33 @@ export function EventCard({ event, onBook }: EventCardProps) {
                   : `${event.seatsAvailable} seats`}
           </span>
 
-          <p className="absolute bottom-3 left-3.5 right-3.5 truncate font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
+          <p className="absolute bottom-2.5 left-3 right-3 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-white/80">
             {event.eventCode} · {event.category}
           </p>
         </div>
 
-        {/* Event Details */}
         <div className="p-5">
-          <h3 className="text-lg font-semibold leading-snug tracking-[-0.015em] text-[#09090B]">
+          <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-[#111111]">
             {event.name}
           </h3>
 
-          <dl className="mt-3 space-y-1.5 text-xs text-[#52525B]">
+          <dl className="mt-2.5 space-y-1.5 text-xs text-[#575550]">
             <div className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
               <dd className="truncate">{event.venue}</dd>
             </div>
             <div className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
               <dd className="font-mono tabular-nums">{timeLabel}</dd>
             </div>
           </dl>
         </div>
       </div>
 
-      {/* Perforated Admission Stub */}
-      <div className="relative flex items-center justify-between gap-4 border-t border-dashed border-[#DCDCD5] px-5 py-4">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#E5E5E0] bg-[#FAF9F6]"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full border border-[#E5E5E0] bg-[#FAF9F6]"
-        />
-
+      <div className="flex items-center justify-between gap-4 border-t border-[#EAE7DF] px-5 py-3.5">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
-            Admission
-          </p>
-          <p className="font-mono text-lg font-semibold tracking-tight text-[#09090B] tabular-nums">
+          <p className="text-[11px] font-medium text-[#75726B]">Admission</p>
+          <p className="font-mono text-lg font-semibold tracking-tight text-[#111111] tabular-nums">
             {formatCurrency(event.ticketPrice)}
           </p>
         </div>

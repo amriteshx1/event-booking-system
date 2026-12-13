@@ -51,18 +51,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#09090B]">
-      <header className="sticky top-0 z-40 border-b border-[#E5E5E0] bg-[#FAF9F6]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
+      <header className="sticky top-0 z-40 border-b border-[#E5E2D9] bg-[#F7F6F2]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-8">
             <NavLink
               to="/"
-              className="inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D1C]"
+              className="rounded font-editorial text-lg font-semibold tracking-[-0.03em] text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-[#FF4D1C]" />
-              <span className="font-editorial text-xl font-bold tracking-[-0.03em] text-[#111111]">
-                StagePass
-              </span>
+              StagePass
             </NavLink>
 
             <nav
@@ -78,10 +75,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     end={item.end}
                     className={({ isActive }) =>
                       cn(
-                        'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-150',
+                        'inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150',
                         isActive
-                          ? 'bg-[#09090B] text-white'
-                          : 'text-[#52525B] hover:bg-[#F2F1EC] hover:text-[#09090B]'
+                          ? 'bg-[#111111] text-white'
+                          : 'text-[#57554F] hover:bg-[#EFEDE7] hover:text-[#111111]'
                       )
                     }
                   >
@@ -96,7 +93,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             {user && (
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="text-sm font-medium text-[#09090B]">
+                <span className="text-sm font-medium text-[#111111]">
                   {user.name}
                 </span>
                 {user.role === 'ADMIN' && <Badge variant="accent">Admin</Badge>}
@@ -116,7 +113,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         <nav
           aria-label="Mobile navigation"
-          className="grid border-t border-[#E5E5E0] bg-white px-3 py-1.5 md:hidden"
+          className="grid border-t border-[#E5E2D9] bg-white px-3 py-1.5 md:hidden"
           style={{
             gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))`,
           }}
@@ -130,10 +127,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium transition-colors',
+                    'inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors',
                     isActive
-                      ? 'bg-[#09090B] text-white'
-                      : 'text-[#52525B] hover:bg-[#F2F1EC] hover:text-[#09090B]'
+                      ? 'bg-[#111111] text-white'
+                      : 'text-[#57554F] hover:bg-[#EFEDE7] hover:text-[#111111]'
                   )
                 }
               >
@@ -145,7 +142,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         {children}
       </main>
     </div>

@@ -104,14 +104,11 @@ export function AdminEventsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs font-medium text-[#FF4D1C]">
-              Admin Studio
-            </p>
-            <h1 className="mt-1 font-editorial text-4xl font-bold tracking-[-0.035em] text-[#111111] sm:text-5xl">
+            <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
               Event Inventory
             </h1>
             {!loading && !error && events.length > 0 && (
-              <p className="mt-2 font-mono text-xs text-[#52525B] tabular-nums">
+              <p className="mt-1.5 font-mono text-xs text-[#575550] tabular-nums">
                 {events.length} total · {upcomingCount} upcoming ·{' '}
                 {soldOutCount} sold out · {totalOpenSeats} open seats
               </p>
@@ -127,7 +124,7 @@ export function AdminEventsPage() {
         {error && (
           <div
             role="alert"
-            className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
+            className="flex flex-col items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-sm text-[#B91C1C] sm:flex-row sm:items-center"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -145,16 +142,16 @@ export function AdminEventsPage() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="h-20 animate-pulse rounded-2xl border border-[#E5E5E0] bg-white"
+                className="h-20 animate-pulse rounded-xl border border-[#E5E2D9] bg-white"
               />
             ))}
           </div>
         ) : !error && events.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
-            <h2 className="font-editorial text-2xl font-normal text-[#09090B]">
+          <div className="rounded-xl border border-dashed border-[#D6D5CE] bg-white px-6 py-16 text-center">
+            <h2 className="font-editorial text-xl font-semibold text-[#111111]">
               No events yet
             </h2>
-            <p className="mt-1 text-sm text-[#52525B]">
+            <p className="mt-1 text-sm text-[#575550]">
               Create your first event to start accepting bookings.
             </p>
             <Button className="mt-5" onClick={() => setCreateOpen(true)}>
@@ -163,11 +160,11 @@ export function AdminEventsPage() {
             </Button>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white">
+          <div className="overflow-hidden rounded-xl border border-[#E5E2D9] bg-white">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E5E5E0] bg-[#FAF9F6] font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717A]">
+                  <tr className="border-b border-[#E5E2D9] bg-[#FAF9F6] text-[11px] font-medium uppercase tracking-[0.08em] text-[#75726B]">
                     <th className="px-5 py-3.5">Event</th>
                     <th className="px-4 py-3.5">Category</th>
                     <th className="px-4 py-3.5">Date & Time</th>

@@ -113,10 +113,10 @@ export function EventFilters({
                 aria-pressed={active}
                 onClick={() => handleCategoryClick(cat.value)}
                 className={cn(
-                  'rounded-full border px-4 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98]',
+                  'rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
                   active
-                    ? 'border-[#09090B] bg-[#09090B] text-white'
-                    : 'border-[#E5E5E0] bg-white text-[#52525B] hover:border-[#09090B] hover:text-[#09090B]'
+                    ? 'border-[#111111] bg-[#111111] text-white'
+                    : 'border-[#E5E2D9] bg-white text-[#575550] hover:border-[#111111] hover:text-[#111111]'
                 )}
               >
                 {cat.label}
@@ -140,7 +140,7 @@ export function EventFilters({
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#E5E5E0] bg-white p-4"
+        className="rounded-xl border border-[#E5E2D9] bg-white p-4"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -184,7 +184,7 @@ export function EventFilters({
               <SlidersHorizontal className="h-4 w-4" />
               <span>Date & Price</span>
               {activeAdvancedCount > 0 && (
-                <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#09090B] px-1 text-[10px] font-semibold text-white tabular-nums">
+                <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-md bg-[#111111] px-1 font-mono text-[10px] font-semibold text-white tabular-nums">
                   {activeAdvancedCount}
                 </span>
               )}
