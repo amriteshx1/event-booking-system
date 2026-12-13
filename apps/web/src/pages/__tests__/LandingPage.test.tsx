@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { LandingPage } from '@/pages/LandingPage';
 
 describe('LandingPage', () => {
-  it('renders hero, auth links, and interactive ticket preview without unauthenticated API calls', async () => {
+  it('renders interactive cinema hero, ticket pass preview, and zero unauthenticated API calls', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
@@ -18,19 +18,29 @@ describe('LandingPage', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /every live room/i,
+        name: /every room worth being in/i,
       })
     ).toBeInTheDocument();
 
-    expect(screen.getAllByRole('link', { name: /sign in/i }).length).toBeGreaterThan(0);
+    expect(
+      screen.getAllByRole('link', { name: /sign in/i }).length
+    ).toBeGreaterThan(0);
     expect(
       screen.getByRole('link', { name: /create free account/i })
     ).toHaveAttribute('href', '/register');
 
-    // Interactive preview defaults to Concert ($79.50 x 2 = $159.00)
+    // Interactive hero venue scene switcher
+    const theatreSceneBtn = screen.getByRole('button', { name: /theatre/i });
+    await user.click(theatreSceneBtn);
+    expect(theatreSceneBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(
+      screen.getByText(/royal civic theatre · opening-night premieres/i)
+    ).toBeInTheDocument();
+
+    // Interactive ticket stub defaults to Concert ($79.50 x 2 = $159.00)
     expect(screen.getByTestId('preview-total')).toHaveTextContent('$159.00');
 
-    // Switch preview category to Conference ($199.00) and increment to 3 tickets
+    // Switch pass preview category to Conference ($199.00) and increment to 3 tickets
     await user.click(screen.getByRole('tab', { name: /conference/i }));
     expect(screen.getByTestId('preview-total')).toHaveTextContent('$398.00');
 
@@ -39,14 +49,6 @@ describe('LandingPage', () => {
     );
     expect(screen.getByTestId('preview-qty')).toHaveTextContent('3 tickets');
     expect(screen.getByTestId('preview-total')).toHaveTextContent('$597.00');
-
-    // Verify FAQ accordion interaction
-    const cancelFaq = screen.getByRole('button', {
-      name: /can i cancel a booking after purchasing tickets/i,
-    });
-    expect(cancelFaq).toHaveAttribute('aria-expanded', 'false');
-    await user.click(cancelFaq);
-    expect(cancelFaq).toHaveAttribute('aria-expanded', 'true');
 
     expect(fetchMock).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
