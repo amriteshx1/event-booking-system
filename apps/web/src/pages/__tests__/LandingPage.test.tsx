@@ -82,13 +82,22 @@ describe('LandingPage', () => {
       '50/50 booked'
     );
 
-    // 6. Organizer Admin Studio preview: +50 seats
+    // 6. Organizer Admin Studio preview: +50 seats & 409 delete guard
     expect(screen.getByTestId('admin-demo-seats')).toHaveTextContent(
       '120 seats'
     );
+    expect(screen.getByTestId('admin-total-open')).toHaveTextContent('643');
     await user.click(screen.getByRole('button', { name: /\+50 seats/i }));
     expect(screen.getByTestId('admin-demo-seats')).toHaveTextContent(
       '170 seats'
+    );
+    expect(screen.getByTestId('admin-total-open')).toHaveTextContent('693');
+
+    await user.click(
+      screen.getByRole('button', { name: /test delete guard/i })
+    );
+    expect(screen.getByTestId('admin-delete-guard-alert')).toHaveTextContent(
+      /409 conflict/i
     );
 
     // 7. Interactive FAQ accordion
