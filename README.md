@@ -39,6 +39,8 @@ event-booking-system/
 │   └── init-dbs.sql         # Creates event_booking_dev & event_booking_test
 ├── docs/
 │   └── screenshots/         # Application screenshots
+├── prompts/
+│   └── antigravity-prompts.md # Major sequential AI session prompts
 ├── docker-compose.yml       # PostgreSQL 16 container configuration
 ├── .env.example             # Documented environment variables
 ├── TEST_REPORT.md           # Full automated test & coverage report
@@ -206,7 +208,7 @@ See [TEST_REPORT.md](TEST_REPORT.md) for the full test breakdown and coverage ta
 1. **Architecture & Planning:** Collaborated with Antigravity to validate stack alignment (Express + TypeScript + PostgreSQL + Drizzle + Vite/React/Tailwind), resolve ambiguities in the specification (strict auth protection on all event routes, seeded admin vs. public user registration, `409 Conflict` delete protection, disallowing direct `seatsAvailable` updates on `PUT /api/events/:id`), and structure a 4-phase implementation plan.
 2. **Database Foundation (`packages/db`):** Generated the Drizzle schema, constraints, case-insensitive unique indexes, `numeric(14, 2)` precision on `total_price`, idempotent seed script, and explicit multi-layer safeguards preventing test database truncation against development or production databases.
 3. **Backend TDD (`apps/api`):** Followed strict Red-Green-Refactor cycles across 6 vertical feature slices. Antigravity wrote failing Supertest integration tests first, executed them against real PostgreSQL to verify Red, implemented minimal Express/Drizzle code to reach Green, and extracted shared helpers during Refactor — including parallel `Promise.all` concurrency tests verifying `SELECT ... FOR UPDATE` row locking.
-4. **Frontend SPA (`apps/web`):** Built the React/Tailwind/shadcn UI wired directly to the live Express API, crafted a contemporary studio visual system (Geist and Geist Mono typography with a warm stone/obsidian/signal-orange palette, framed cinema landing page, art-directed venue photography, poster event cards, and boarding-pass bookings), wrote React Testing Library suites, and executed live browser verification against the running full stack to capture real screenshots.
+4. **Frontend SPA (`apps/web`):** Built the React/Tailwind/shadcn UI wired directly to the live Express API, crafted a flat editorial concert-programme visual system (`Geist` and `Geist Mono` typography on a warm stone `#F7F6F2` / obsidian `#0E0E0F` / signal-orange `#FF4D1C` palette with a poster-scale landing page, interactive thermal box-office receipt, full-bleed venue stage, and ruled schedules/ledgers across Events, My Bookings, and Admin Studio), wrote React Testing Library suites, and executed live browser verification against the running full stack to capture real screenshots.
 5. **Verification & Documentation:** Used AI to audit fresh-clone build order, CORS/body-limit configuration, expired JWT handling, and mobile responsiveness, then compile `TEST_REPORT.md` and this `README.md`.
 
 ### Reflection on Workflow Impact
