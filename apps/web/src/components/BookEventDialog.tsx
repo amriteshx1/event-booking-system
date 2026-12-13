@@ -100,8 +100,10 @@ export function BookEventDialog({
               {event.category}
             </Badge>
           </div>
-          <DialogTitle>Book tickets — {event.name}</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="line-clamp-2 break-words">
+            Book tickets — {event.name}
+          </DialogTitle>
+          <DialogDescription className="truncate">
             {event.venue} · {fullLabel}
           </DialogDescription>
         </DialogHeader>
@@ -165,19 +167,20 @@ export function BookEventDialog({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E5E5E0] bg-[#FAF9F6] p-4">
-            <div className="flex items-center justify-between text-sm text-[#52525B]">
+          <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] p-4">
+            <div className="flex items-center justify-between text-sm text-[#575550]">
               <span>Unit price</span>
               <span className="font-mono tabular-nums">
                 {formatCurrency(event.ticketPrice)} ×{' '}
                 {Math.max(0, ticketCount)}
               </span>
             </div>
-            <div className="mt-2 flex items-center justify-between border-t border-dashed border-[#D6D5CE] pt-2.5">
-              <span className="text-sm font-semibold text-[#09090B]">Total</span>
+            <div className="mt-2.5 flex items-center justify-between border-t border-[#EAE7DF] pt-2.5">
+              <span className="text-sm font-semibold text-[#111111]">Total</span>
               <span
+                key={totalPrice}
                 data-testid="booking-total-price"
-                className="font-mono text-xl font-semibold text-[#09090B] tabular-nums"
+                className="animate-number-pop inline-block font-mono text-xl font-semibold text-[#111111] tabular-nums"
               >
                 {formatCurrency(totalPrice)}
               </span>

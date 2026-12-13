@@ -161,7 +161,7 @@ export function MyBookingsPage() {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-36 animate-pulse rounded-xl border border-[#E5E2D9] bg-white p-5"
+                className="skeleton-shimmer h-36 rounded-xl border border-[#E5E2D9]"
               />
             ))}
           </div>
@@ -259,17 +259,23 @@ export function MyBookingsPage() {
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-[#111111]">
+                    <h2
+                      title={booking.event.name}
+                      className="line-clamp-2 text-lg font-semibold tracking-[-0.02em] text-[#111111]"
+                    >
                       {booking.event.name}
                     </h2>
 
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-[#575550]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#86837C]" />
-                        {booking.event.venue}
+                      <span
+                        title={booking.event.venue}
+                        className="inline-flex max-w-full items-center gap-1.5 truncate"
+                      >
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
+                        <span className="truncate">{booking.event.venue}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums">
-                        <Clock className="h-3.5 w-3.5 text-[#86837C]" />
+                      <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs tabular-nums">
+                        <Clock className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
                         {eventDate.timeLabel}
                       </span>
                     </div>

@@ -195,60 +195,68 @@ export function EventFilters({
           </div>
         </div>
 
-        {showAdvanced && (
-          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#F2F1EC] pt-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <Label htmlFor="filter-start-date" className="mb-1.5 block">
-                From date
-              </Label>
-              <Input
-                id="filter-start-date"
-                type="date"
-                value={values.startDate}
-                onChange={(e) => updateField('startDate', e.target.value)}
-              />
-            </div>
-            <div>
-              <Label htmlFor="filter-end-date" className="mb-1.5 block">
-                To date
-              </Label>
-              <Input
-                id="filter-end-date"
-                type="date"
-                value={values.endDate}
-                onChange={(e) => updateField('endDate', e.target.value)}
-              />
-            </div>
-            <div>
-              <Label htmlFor="filter-min-price" className="mb-1.5 block">
-                Min price ($)
-              </Label>
-              <Input
-                id="filter-min-price"
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="0.00"
-                value={values.minPrice}
-                onChange={(e) => updateField('minPrice', e.target.value)}
-              />
-            </div>
-            <div>
-              <Label htmlFor="filter-max-price" className="mb-1.5 block">
-                Max price ($)
-              </Label>
-              <Input
-                id="filter-max-price"
-                type="number"
-                min="0"
-                step="0.01"
-                placeholder="500.00"
-                value={values.maxPrice}
-                onChange={(e) => updateField('maxPrice', e.target.value)}
-              />
-            </div>
+        <div
+          className="panel-reveal"
+          data-open={showAdvanced}
+          aria-hidden={!showAdvanced}
+        >
+          <div>
+            {showAdvanced && (
+              <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[#EAE7DF] pt-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                  <Label htmlFor="filter-start-date" className="mb-1.5 block">
+                    From date
+                  </Label>
+                  <Input
+                    id="filter-start-date"
+                    type="date"
+                    value={values.startDate}
+                    onChange={(e) => updateField('startDate', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="filter-end-date" className="mb-1.5 block">
+                    To date
+                  </Label>
+                  <Input
+                    id="filter-end-date"
+                    type="date"
+                    value={values.endDate}
+                    onChange={(e) => updateField('endDate', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="filter-min-price" className="mb-1.5 block">
+                    Min price ($)
+                  </Label>
+                  <Input
+                    id="filter-min-price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    value={values.minPrice}
+                    onChange={(e) => updateField('minPrice', e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="filter-max-price" className="mb-1.5 block">
+                    Max price ($)
+                  </Label>
+                  <Input
+                    id="filter-max-price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="500.00"
+                    value={values.maxPrice}
+                    onChange={(e) => updateField('maxPrice', e.target.value)}
+                  />
+                </div>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </form>
     </div>
   );

@@ -1,4 +1,12 @@
-import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Lock,
+  Minus,
+  Plus,
+  RotateCcw,
+} from 'lucide-react';
 import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -78,30 +86,24 @@ const SCENES: RoomScene[] = [
   },
 ];
 
-const GUARANTEES = [
-  {
-    title: 'Live room capacity',
-    body: 'Sold-out rooms and started events lock automatically so final seats are never double-booked.',
-  },
-  {
-    title: 'Fixed checkout price',
-    body: 'Ticket pricing is recorded on your booking at purchase and stays untouched if prices change later.',
-  },
-  {
-    title: 'Instant pre-show cancellation',
-    body: 'Cancel any confirmed pass before doors open and release its seats straight back to the venue.',
-  },
-];
-
 export function LandingPage() {
   const [heroSceneId, setHeroSceneId] = React.useState<string>('concert');
   const [passSceneId, setPassSceneId] = React.useState<string>('concert');
   const [previewQty, setPreviewQty] = React.useState<number>(2);
 
+  // Stageshow Bento interactive states
+  const [demoCancelled, setDemoCancelled] = React.useState<boolean>(false);
+  const [demoRoomSoldOut, setDemoRoomSoldOut] = React.useState<boolean>(false);
+  const [demoAdminSeats, setDemoAdminSeats] = React.useState<number>(120);
+
   const heroScene = SCENES.find((s) => s.id === heroSceneId) ?? SCENES[0]!;
   const passScene = SCENES.find((s) => s.id === passSceneId) ?? SCENES[0]!;
   const previewTotal =
     (Math.round(passScene.price * 100) * previewQty) / 100;
+
+  const cancelDemoVenueSeats = demoCancelled ? 80 : 78;
+  const capacityRemaining = demoRoomSoldOut ? 0 : 2;
+  const capacityFilledPct = demoRoomSoldOut ? 100 : 96;
 
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
@@ -149,7 +151,7 @@ export function LandingPage() {
                 alt=""
                 aria-hidden="true"
                 className={cn(
-                  'pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out',
+                  'pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ease-out',
                   scene.id === heroScene.id ? 'opacity-80' : 'opacity-0'
                 )}
               />
@@ -187,7 +189,10 @@ export function LandingPage() {
               </div>
 
               <div className="space-y-2.5 lg:col-span-5">
-                <p className="text-xs font-medium text-white/75 lg:text-right">
+                <p
+                  key={heroScene.id}
+                  className="animate-text-swap truncate text-xs font-medium text-white/75 lg:text-right"
+                >
                   {heroScene.caption}
                 </p>
                 <div
@@ -204,7 +209,7 @@ export function LandingPage() {
                         aria-pressed={active}
                         onClick={() => setHeroSceneId(scene.id)}
                         className={cn(
-                          'group overflow-hidden rounded-lg border text-left transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D1C]',
+                          'group overflow-hidden rounded-lg border text-left transition-all duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D1C]',
                           active
                             ? 'border-[#FF4D1C] ring-1 ring-[#FF4D1C]'
                             : 'border-white/20 opacity-75 hover:opacity-100'
@@ -214,7 +219,7 @@ export function LandingPage() {
                           <img
                             src={scene.image}
                             alt={scene.label}
-                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
                           />
                         </div>
                         <div className="bg-[#111111]/85 px-2 py-1.5 backdrop-blur-xs">
@@ -254,21 +259,21 @@ export function LandingPage() {
               <Link
                 key={item.id}
                 to="/login"
-                className="group flex flex-col"
+                className="group flex min-w-0 flex-col"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#111111]">
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
                   <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 font-mono text-[11px] font-medium text-[#111111] tabular-nums">
                     {item.month} {item.day}
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-start justify-between gap-3">
+                <div className="mt-3 flex min-w-0 items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-[#75726B]">
                       {item.label}
@@ -289,148 +294,405 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. Full-Bleed White Box Office Band */}
+        {/* 3. Stageshow Interactive Box Office Bento Grid */}
         <section
           id="passes"
           className="border-y border-[#E5E2D9] bg-white py-16 sm:py-24"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-            <div className="space-y-6 lg:col-span-5">
-              <h2 className="font-editorial text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#111111] sm:text-4xl">
-                Real-time seats.
-                <br />
-                Fixed prices.
-              </h2>
-
-              <ul className="divide-y divide-[#EAE7DF] border-y border-[#EAE7DF]">
-                {GUARANTEES.map((item) => (
-                  <li key={item.title} className="py-4">
-                    <h3 className="text-sm font-semibold text-[#111111]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#575550]">
-                      {item.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap items-center gap-5 pt-1 text-sm">
-                <Link
-                  to="/register"
-                  className="inline-flex items-center gap-1 font-medium text-[#111111] transition-colors hover:text-[#FF4D1C]"
-                >
-                  Create an account
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  to="/login"
-                  className="inline-flex items-center gap-1 text-[#575550] transition-colors hover:text-[#111111]"
-                >
-                  Open Admin Studio
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <h2 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-[#111111] sm:text-4xl">
+                  Built like a real box office.
+                </h2>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#575550]">
+                  Try the live seat controls below — exact totals, atomic seat
+                  locks, one-click pre-show cancellations, and protected admin
+                  inventory.
+                </p>
               </div>
+              <Link
+                to="/login"
+                className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[#111111] transition-colors hover:text-[#FF4D1C]"
+              >
+                Open Admin Studio
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
             </div>
 
-            <div className="lg:col-span-7">
-              <div
-                role="tablist"
-                aria-label="Preview event category"
-                className="inline-flex flex-wrap gap-1.5 rounded-lg border border-[#E5E2D9] bg-[#F7F6F2] p-1"
-              >
-                {SCENES.map((show) => {
-                  const selected = show.id === passScene.id;
-                  return (
-                    <button
-                      key={show.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setPassSceneId(show.id)}
-                      className={cn(
-                        'rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150',
-                        selected
-                          ? 'bg-[#111111] text-white'
-                          : 'text-[#575550] hover:text-[#111111]'
-                      )}
-                    >
-                      {show.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-4 overflow-hidden rounded-xl border border-[#E5E2D9] bg-white shadow-[0_18px_40px_-28px_rgba(17,17,17,0.22)]">
-                <div className="flex items-stretch">
-                  <div className="flex w-24 shrink-0 flex-col items-center justify-center bg-[#111111] px-3 py-6 text-center text-white">
-                    <span className="font-mono text-[11px] tracking-[0.14em] text-white/65">
-                      {passScene.month}
-                    </span>
-                    <span className="mt-0.5 font-mono text-3xl font-semibold leading-none tabular-nums">
-                      {passScene.day}
-                    </span>
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
+              {/* Bento Tile 1 (7 cols): Interactive Checkout Pass with Border Beam */}
+              <div className="bento-surface flex flex-col justify-between rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] p-5 sm:p-6 lg:col-span-7">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-semibold tracking-[-0.02em] text-[#111111]">
+                      Locked checkout total
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#575550]">
+                      Unit price is captured on your booking record and stays
+                      fixed even if event pricing updates later.
+                    </p>
                   </div>
 
-                  <div className="min-w-0 flex-1 p-5 sm:p-6">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate font-mono text-xs text-[#75726B]">
-                        {passScene.code}
-                      </span>
-                      <span className="shrink-0 font-mono text-xs font-medium text-[#15803D] tabular-nums">
-                        {passScene.seats} seats left
-                      </span>
-                    </div>
-                    <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[#111111]">
-                      {passScene.title}
-                    </h3>
-                    <p className="mt-1 truncate text-sm text-[#575550]">
-                      {passScene.venue} ·{' '}
-                      <span className="font-mono text-xs tabular-nums">
-                        {passScene.time}
-                      </span>
-                    </p>
+                  <div
+                    role="tablist"
+                    aria-label="Preview event category"
+                    className="inline-flex flex-wrap gap-1 rounded-lg border border-[#E5E2D9] bg-white p-1"
+                  >
+                    {SCENES.map((show) => {
+                      const selected = show.id === passScene.id;
+                      return (
+                        <button
+                          key={show.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={selected}
+                          onClick={() => setPassSceneId(show.id)}
+                          className={cn(
+                            'rounded-md px-2.5 py-1 text-xs font-medium transition-colors duration-150',
+                            selected
+                              ? 'bg-[#111111] text-white'
+                              : 'text-[#575550] hover:text-[#111111]'
+                          )}
+                        >
+                          {show.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#EAE7DF] bg-[#FAF9F6] px-5 py-4 sm:px-6">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label="Decrease preview tickets"
-                      disabled={previewQty <= 1}
-                      onClick={() => setPreviewQty((q) => Math.max(1, q - 1))}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D4CA] bg-white text-[#111111] transition-colors hover:border-[#111111] active:scale-[0.97] disabled:opacity-35"
-                    >
-                      <Minus className="h-3.5 w-3.5" />
-                    </button>
-                    <span
-                      data-testid="preview-qty"
-                      className="min-w-[4.75rem] whitespace-nowrap text-center font-mono text-xs font-medium text-[#111111] tabular-nums"
-                    >
-                      {previewQty} {previewQty === 1 ? 'ticket' : 'tickets'}
+                <div className="border-beam-shell mt-5">
+                  <div className="overflow-hidden rounded-[13px] bg-white">
+                    <div className="flex items-stretch">
+                      <div className="flex w-22 shrink-0 flex-col items-center justify-center bg-[#111111] px-3 py-5 text-center text-white">
+                        <span
+                          key={`m-${passScene.id}`}
+                          className="animate-text-swap font-mono text-[10px] tracking-[0.14em] text-white/65"
+                        >
+                          {passScene.month}
+                        </span>
+                        <span
+                          key={`d-${passScene.id}`}
+                          className="animate-number-pop mt-0.5 font-mono text-3xl font-semibold leading-none tabular-nums"
+                        >
+                          {passScene.day}
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 flex-1 p-4 sm:p-5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            key={`c-${passScene.id}`}
+                            className="animate-text-swap truncate font-mono text-[11px] text-[#75726B]"
+                          >
+                            {passScene.code}
+                          </span>
+                          <span
+                            key={`s-${passScene.id}`}
+                            className="animate-number-pop shrink-0 font-mono text-[11px] font-medium text-[#15803D] tabular-nums"
+                          >
+                            {passScene.seats} seats left
+                          </span>
+                        </div>
+                        <h4
+                          key={`t-${passScene.id}`}
+                          className="animate-text-swap mt-1 truncate text-lg font-semibold tracking-[-0.02em] text-[#111111]"
+                        >
+                          {passScene.title}
+                        </h4>
+                        <p className="mt-0.5 truncate text-xs text-[#575550]">
+                          {passScene.venue} ·{' '}
+                          <span className="font-mono tabular-nums">
+                            {passScene.time}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE7DF] bg-[#FAF9F6] px-4 py-3.5 sm:px-5">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          aria-label="Decrease preview tickets"
+                          disabled={previewQty <= 1}
+                          onClick={() =>
+                            setPreviewQty((q) => Math.max(1, q - 1))
+                          }
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D4CA] bg-white text-[#111111] transition-colors hover:border-[#111111] active:scale-[0.97] disabled:opacity-35"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span
+                          key={previewQty}
+                          data-testid="preview-qty"
+                          className="animate-number-pop min-w-[4.75rem] whitespace-nowrap text-center font-mono text-xs font-medium text-[#111111] tabular-nums"
+                        >
+                          {previewQty}{' '}
+                          {previewQty === 1 ? 'ticket' : 'tickets'}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label="Increase preview tickets"
+                          disabled={previewQty >= 6}
+                          onClick={() =>
+                            setPreviewQty((q) => Math.min(6, q + 1))
+                          }
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D4CA] bg-white text-[#111111] transition-colors hover:border-[#111111] active:scale-[0.97] disabled:opacity-35"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-3.5">
+                        <p
+                          key={previewTotal}
+                          data-testid="preview-total"
+                          className="animate-number-pop font-mono text-xl font-semibold text-[#111111] tabular-nums"
+                        >
+                          {formatCurrency(previewTotal)}
+                        </p>
+                        <Button asChild variant="accent" size="sm">
+                          <Link to="/register">Reserve</Link>
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bento Tile 2 (5 cols): Interactive Pre-Show Cancellation */}
+              <div className="bento-surface flex flex-col justify-between rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] p-5 sm:p-6 lg:col-span-5">
+                <div>
+                  <h3 className="text-base font-semibold tracking-[-0.02em] text-[#111111]">
+                    Pre-show cancellation
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#575550]">
+                    Cancel any confirmed pass before start time to return its
+                    seats straight back to the venue.
+                  </p>
+                </div>
+
+                <div
+                  className={cn(
+                    'mt-5 rounded-xl border border-[#E5E2D9] bg-white p-4 transition-opacity duration-200',
+                    demoCancelled && 'bg-[#FAF9F6]'
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-mono text-[11px] text-[#75726B]">
+                      SPRT-2027-01 · 2 tickets
                     </span>
-                    <button
-                      type="button"
-                      aria-label="Increase preview tickets"
-                      disabled={previewQty >= 6}
-                      onClick={() => setPreviewQty((q) => Math.min(6, q + 1))}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8D4CA] bg-white text-[#111111] transition-colors hover:border-[#111111] active:scale-[0.97] disabled:opacity-35"
+                    <span
+                      key={demoCancelled ? 'cancelled' : 'confirmed'}
+                      data-testid="cancel-demo-status"
+                      className={cn(
+                        'animate-text-swap shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium',
+                        demoCancelled
+                          ? 'bg-[#F3F1EB] text-[#75726B]'
+                          : 'bg-[#DCFCE7] text-[#166534]'
+                      )}
                     >
-                      <Plus className="h-3.5 w-3.5" />
-                    </button>
+                      {demoCancelled ? 'Cancelled' : 'Confirmed'}
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-4">
-                    <p
-                      data-testid="preview-total"
-                      className="font-mono text-xl font-semibold text-[#111111] tabular-nums"
+                  <p className="mt-1.5 truncate text-sm font-semibold text-[#111111]">
+                    City Championship Finals
+                  </p>
+                  <p className="mt-0.5 truncate text-xs text-[#575550]">
+                    National Sports Stadium ·{' '}
+                    <span className="font-mono tabular-nums">$90.00</span>
+                  </p>
+
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#EAE7DF] pt-3">
+                    <div className="text-xs text-[#575550]">
+                      Venue pool:{' '}
+                      <span
+                        key={cancelDemoVenueSeats}
+                        data-testid="cancel-demo-seats"
+                        className="animate-number-pop inline-block font-mono font-semibold text-[#111111] tabular-nums"
+                      >
+                        {cancelDemoVenueSeats} seats
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setDemoCancelled((c) => !c)}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-150 active:scale-[0.98]',
+                        demoCancelled
+                          ? 'border-[#D8D4CA] bg-white text-[#111111] hover:border-[#111111]'
+                          : 'border-[#FECACA] bg-white text-[#B91C1C] hover:bg-[#FEF2F2]'
+                      )}
                     >
-                      {formatCurrency(previewTotal)}
+                      {demoCancelled ? (
+                        <>
+                          <RotateCcw className="h-3 w-3" />
+                          Restore demo
+                        </>
+                      ) : (
+                        'Cancel pass'
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bento Tile 3 (6 cols): Real-Time Capacity Guard */}
+              <div className="bento-surface flex flex-col justify-between rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] p-5 sm:p-6 lg:col-span-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-semibold tracking-[-0.02em] text-[#111111]">
+                      Zero double-booked final rows
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#575550]">
+                      Row-level database locks serialize concurrent checkouts
+                      and disable booking the instant a room hits zero.
                     </p>
-                    <Button asChild variant="accent" size="sm">
-                      <Link to="/register">Reserve</Link>
-                    </Button>
+                  </div>
+                  <span
+                    key={demoRoomSoldOut ? 'sold' : 'open'}
+                    data-testid="capacity-demo-badge"
+                    className={cn(
+                      'animate-text-swap shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums',
+                      demoRoomSoldOut
+                        ? 'bg-[#FEE2E2] text-[#B91C1C]'
+                        : 'bg-[#FEF3C7] text-[#92400E]'
+                    )}
+                  >
+                    {demoRoomSoldOut ? 'Sold Out' : `${capacityRemaining} left`}
+                  </span>
+                </div>
+
+                <div className="mt-5 rounded-xl border border-[#E5E2D9] bg-white p-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="truncate font-medium text-[#111111]">
+                      Acoustic Unplugged Evening · Harbor Pavilion
+                    </span>
+                    <span
+                      key={capacityRemaining}
+                      data-testid="capacity-demo-count"
+                      className="animate-number-pop shrink-0 font-mono text-[#575550] tabular-nums"
+                    >
+                      {50 - capacityRemaining}/50 booked
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#EFEDE7]">
+                    <div
+                      className={cn(
+                        'h-full rounded-full transition-all duration-250 ease-out',
+                        demoRoomSoldOut ? 'bg-[#DC2626]' : 'bg-[#111111]'
+                      )}
+                      style={{ width: `${capacityFilledPct}%` }}
+                    />
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setDemoRoomSoldOut((v) => !v)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D4CA] bg-white px-3 py-1.5 text-xs font-medium text-[#111111] transition-colors hover:border-[#111111] active:scale-[0.98]"
+                    >
+                      {demoRoomSoldOut ? (
+                        <>
+                          <RotateCcw className="h-3 w-3" />
+                          Reset room
+                        </>
+                      ) : (
+                        'Hold last 2 seats'
+                      )}
+                    </button>
+
+                    <span
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150',
+                        demoRoomSoldOut
+                          ? 'border border-[#E5E2D9] bg-[#FAF9F6] text-[#86837C]'
+                          : 'bg-[#FF4D1C] text-white'
+                      )}
+                    >
+                      {demoRoomSoldOut ? (
+                        <>
+                          <Lock className="h-3 w-3" />
+                          Booking locked
+                        </>
+                      ) : (
+                        <>
+                          <Check className="h-3 w-3" />
+                          Book open
+                        </>
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bento Tile 4 (6 cols): Admin Studio Atomic Seat Blocks */}
+              <div className="bento-surface flex flex-col justify-between rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] p-5 sm:p-6 lg:col-span-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-semibold tracking-[-0.02em] text-[#111111]">
+                      Protected organizer inventory
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#575550]">
+                      Release extra seat blocks atomically without touching live
+                      bookings, and block deletion on booked events.
+                    </p>
+                  </div>
+                  {demoAdminSeats > 120 && (
+                    <button
+                      type="button"
+                      onClick={() => setDemoAdminSeats(120)}
+                      className="shrink-0 text-xs font-medium text-[#75726B] transition-colors hover:text-[#111111]"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-5 divide-y divide-[#EAE7DF] overflow-hidden rounded-xl border border-[#E5E2D9] bg-white">
+                  <div className="flex items-center justify-between gap-3 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-mono text-[11px] text-[#75726B]">
+                        CONC-2027-01
+                      </p>
+                      <p className="truncate text-sm font-medium text-[#111111]">
+                        Midnight Echoes Live
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3">
+                      <span
+                        key={demoAdminSeats}
+                        data-testid="admin-demo-seats"
+                        className="animate-number-pop font-mono text-sm font-semibold text-[#111111] tabular-nums"
+                      >
+                        {demoAdminSeats} seats
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setDemoAdminSeats((s) => s + 50)}
+                        className="rounded-lg border border-[#D8D4CA] bg-white px-2.5 py-1 font-mono text-xs font-medium text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white active:scale-[0.97]"
+                      >
+                        +50 seats
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 bg-[#FAF9F6]/60 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-mono text-[11px] text-[#75726B]">
+                        SPRT-2027-01
+                      </p>
+                      <p className="truncate text-sm font-medium text-[#111111]">
+                        City Championship Finals
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-md border border-[#E5E2D9] bg-white px-2 py-0.5 font-mono text-[11px] text-[#575550]">
+                      Delete guard · active orders
+                    </span>
                   </div>
                 </div>
               </div>

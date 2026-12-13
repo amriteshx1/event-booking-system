@@ -84,7 +84,9 @@ export function AddSeatsDialog({
           <div className="mb-1">
             <Badge variant="mono">{event.eventCode}</Badge>
           </div>
-          <DialogTitle>Add seats — {event.name}</DialogTitle>
+          <DialogTitle className="line-clamp-2 break-words">
+            Add seats — {event.name}
+          </DialogTitle>
           <DialogDescription>
             Increase available seat inventory atomically for this event.
           </DialogDescription>
@@ -118,9 +120,12 @@ export function AddSeatsDialog({
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#E5E5E0] bg-[#FAF9F6] px-4 py-3 text-sm tabular-nums">
-            <span className="text-[#52525B]">New available capacity</span>
-            <span className="font-mono font-semibold text-[#09090B]">
+          <div className="flex items-center justify-between rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] px-4 py-3 text-sm tabular-nums">
+            <span className="text-[#575550]">New available capacity</span>
+            <span
+              key={previewSeats}
+              className="animate-number-pop inline-block font-mono font-semibold text-[#111111]"
+            >
               {event.seatsAvailable} → {previewSeats}
             </span>
           </div>

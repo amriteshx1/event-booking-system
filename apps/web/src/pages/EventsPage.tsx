@@ -133,16 +133,16 @@ export function EventsPage() {
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-80 animate-pulse overflow-hidden rounded-xl border border-[#E5E2D9] bg-white"
+                className="h-80 overflow-hidden rounded-xl border border-[#E5E2D9] bg-white"
               >
-                <div className="h-40 bg-[#ECEBE6]" />
+                <div className="skeleton-shimmer h-40" />
                 <div className="p-5">
-                  <div className="h-5 w-3/4 rounded bg-[#ECEBE6]" />
-                  <div className="mt-3 h-3.5 w-1/2 rounded bg-[#F2F1EC]" />
-                  <div className="mt-2 h-3.5 w-1/3 rounded bg-[#F2F1EC]" />
+                  <div className="skeleton-shimmer h-5 w-3/4 rounded" />
+                  <div className="skeleton-shimmer mt-3 h-3.5 w-1/2 rounded" />
+                  <div className="skeleton-shimmer mt-2 h-3.5 w-1/3 rounded" />
                   <div className="mt-7 flex justify-between border-t border-[#ECEBE6] pt-4">
-                    <div className="h-7 w-20 rounded bg-[#ECEBE6]" />
-                    <div className="h-9 w-24 rounded-lg bg-[#ECEBE6]" />
+                    <div className="skeleton-shimmer h-7 w-20 rounded" />
+                    <div className="skeleton-shimmer h-9 w-24 rounded-lg" />
                   </div>
                 </div>
               </div>

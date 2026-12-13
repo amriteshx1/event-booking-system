@@ -142,7 +142,7 @@ export function AdminEventsPage() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="h-20 animate-pulse rounded-xl border border-[#E5E2D9] bg-white"
+                className="skeleton-shimmer h-20 rounded-xl border border-[#E5E2D9]"
               />
             ))}
           </div>
@@ -183,15 +183,23 @@ export function AdminEventsPage() {
                         key={event.id}
                         className="transition-colors hover:bg-[#FAF9F6]"
                       >
-                        <td className="px-5 py-4">
+                        <td className="max-w-[260px] px-5 py-4">
                           <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="mono">{event.eventCode}</Badge>
                             {started && <Badge variant="neutral">Past</Badge>}
                           </div>
-                          <p className="mt-1.5 font-semibold text-[#09090B]">
+                          <p
+                            title={event.name}
+                            className="mt-1.5 truncate font-semibold text-[#111111]"
+                          >
                             {event.name}
                           </p>
-                          <p className="text-xs text-[#52525B]">{event.venue}</p>
+                          <p
+                            title={event.venue}
+                            className="truncate text-xs text-[#575550]"
+                          >
+                            {event.venue}
+                          </p>
                         </td>
 
                         <td className="px-4 py-4">

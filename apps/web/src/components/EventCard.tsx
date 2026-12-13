@@ -79,14 +79,19 @@ export function EventCard({ event, onBook }: EventCardProps) {
         </div>
 
         <div className="p-5">
-          <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-[#111111]">
+          <h3
+            title={event.name}
+            className="line-clamp-2 min-h-[2.75rem] text-[17px] font-semibold leading-snug tracking-[-0.02em] text-[#111111]"
+          >
             {event.name}
           </h3>
 
           <dl className="mt-2.5 space-y-1.5 text-xs text-[#575550]">
-            <div className="flex items-center gap-1.5">
+            <div className="flex min-w-0 items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
-              <dd className="truncate">{event.venue}</dd>
+              <dd title={event.venue} className="min-w-0 truncate">
+                {event.venue}
+              </dd>
             </div>
             <div className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 shrink-0 text-[#86837C]" />
@@ -96,10 +101,10 @@ export function EventCard({ event, onBook }: EventCardProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-[#EAE7DF] px-5 py-3.5">
-        <div>
+      <div className="flex items-center justify-between gap-3 border-t border-[#EAE7DF] px-5 py-3.5">
+        <div className="min-w-0">
           <p className="text-[11px] font-medium text-[#75726B]">Admission</p>
-          <p className="font-mono text-lg font-semibold tracking-tight text-[#111111] tabular-nums">
+          <p className="truncate font-mono text-lg font-semibold tracking-tight text-[#111111] tabular-nums">
             {formatCurrency(event.ticketPrice)}
           </p>
         </div>
@@ -110,6 +115,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
           disabled={disabled}
           variant={disabled ? 'outline' : 'accent'}
           size="md"
+          className="shrink-0"
         >
           <Ticket className="h-3.5 w-3.5" />
           {started ? 'Event Started' : soldOut ? 'Sold Out' : 'Book'}
