@@ -40,6 +40,14 @@ describe('LandingPage', () => {
     expect(screen.getByTestId('preview-qty')).toHaveTextContent('3 tickets');
     expect(screen.getByTestId('preview-total')).toHaveTextContent('$597.00');
 
+    // Verify FAQ accordion interaction
+    const cancelFaq = screen.getByRole('button', {
+      name: /can i cancel a booking after purchasing tickets/i,
+    });
+    expect(cancelFaq).toHaveAttribute('aria-expanded', 'false');
+    await user.click(cancelFaq);
+    expect(cancelFaq).toHaveAttribute('aria-expanded', 'true');
+
     expect(fetchMock).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
