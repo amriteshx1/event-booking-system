@@ -40,8 +40,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     );
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
-      <header className="sticky top-0 z-40 border-b border-[#DDD8CC] bg-[#F7F6F2]/92 backdrop-blur-md">
+    <div className="min-h-screen bg-white text-[#111111]">
+      <header className="sticky top-0 z-40 border-b border-[#E4E4E7] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-10">
             <NavLink

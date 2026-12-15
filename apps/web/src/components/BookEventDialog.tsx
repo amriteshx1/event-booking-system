@@ -167,7 +167,7 @@ export function BookEventDialog({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] p-4">
+          <div className="rounded-md border border-[#E4E4E7] bg-white p-4">
             <div className="flex items-center justify-between text-sm text-[#575550]">
               <span>Unit price</span>
               <span className="font-mono tabular-nums">

@@ -249,7 +249,7 @@ export function EventFormDialog({
             </div>
           ) : (
             event && (
-              <p className="rounded-lg border border-[#E5E5E0] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#52525B] tabular-nums">
+              <p className="rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-xs text-[#52525B] tabular-nums">
                 Current seats available:{' '}
                 <strong className="text-[#09090B]">
                   {event.seatsAvailable}

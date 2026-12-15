@@ -9,7 +9,7 @@ interface AuthShellProps {
 
 export function AuthShell({ title, subtitle, children }: AuthShellProps) {
   return (
-    <div className="min-h-screen bg-[#F7F6F2] lg:grid lg:grid-cols-12">
+    <div className="min-h-screen bg-white lg:grid lg:grid-cols-12">
       <aside className="relative hidden overflow-hidden bg-[#111111] p-10 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between xl:p-12">
         <img
           src="/images/theatre.jpg"

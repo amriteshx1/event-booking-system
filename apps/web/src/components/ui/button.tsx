@@ -4,14 +4,14 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F6F2] disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[3px] text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-40 active:scale-[0.98]',
   {
     variants: {
       variant: {
         primary: 'bg-[#111111] text-white hover:bg-[#27272A]',
         accent: 'bg-[#FF4D1C] text-white hover:bg-[#E63E10]',
-        light: 'bg-white text-[#111111] hover:bg-[#F3F2EE]',
-        secondary: 'bg-[#EFEDE7] text-[#111111] hover:bg-[#E4E1D9]',
+        light: 'bg-white text-[#111111] hover:bg-[#F4F4F5]',
+        secondary: 'bg-[#F4F4F5] text-[#111111] hover:bg-[#E4E4E7]',
         outline:
           'border border-[#111111]/25 bg-transparent text-[#111111] hover:border-[#111111]',
         outlineLight:

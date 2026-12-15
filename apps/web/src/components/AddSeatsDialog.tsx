@@ -120,7 +120,7 @@ export function AddSeatsDialog({
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#E5E2D9] bg-[#FAF9F6] px-4 py-3 text-sm tabular-nums">
+          <div className="flex items-center justify-between rounded-md border border-[#E4E4E7] bg-white px-4 py-3 text-sm tabular-nums">
             <span className="text-[#575550]">New available capacity</span>
             <span
               key={previewSeats}

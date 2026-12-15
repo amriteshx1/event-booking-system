@@ -264,8 +264,8 @@ export function LandingPage() {
       : SCHEDULE_ITEMS.filter((item) => item.category === scheduleFilter);
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#111111]">
-      <header className="sticky top-0 z-40 border-b border-[#DDD8CC] bg-[#F7F6F2]/92 backdrop-blur-md">
+    <div className="min-h-screen bg-white text-[#111111]">
+      <header className="sticky top-0 z-40 border-b border-[#E4E4E7] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
@@ -517,7 +517,7 @@ export function LandingPage() {
         {/* 3. One thermal receipt: price lock, seat count, cancellation, all live */}
         <section
           id="passes"
-          className="border-y border-[#DDD8CC] bg-[#EFEDE6] py-24 sm:py-32"
+          className="border-y border-[#E4E4E7] bg-white py-24 sm:py-32"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
             <div className="lg:col-span-6">
@@ -547,7 +547,7 @@ export function LandingPage() {
               <p className="mb-3 text-xs text-[#6B675D]">
                 Try it — this receipt is live.
               </p>
-              <div className="bg-white p-6 font-mono text-[13px] shadow-[0_1px_0_#CFCABD] sm:p-8">
+              <div className="border border-[#D4D4D8] bg-white p-6 font-mono text-[13px] shadow-[0_12px_32px_-20px_rgba(17,17,17,0.14)] sm:p-8">
                 <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#6B675D]">
                   <span>StagePass Box Office</span>
                   <span key={passScene.id} className="animate-text-swap">
