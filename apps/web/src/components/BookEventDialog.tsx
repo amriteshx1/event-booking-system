@@ -43,8 +43,10 @@ export function BookEventDialog({
   if (!event) return null;
 
   const maxSeats = event.seatsAvailable;
+  const effectiveUnitPrice = event.discountedPrice ?? event.ticketPrice;
+  const hasDiscount = (event.discountPercentage ?? 0) > 0;
   const totalPrice =
-    (Math.round(event.ticketPrice * 100) * Math.max(0, ticketCount)) / 100;
+    (Math.round(effectiveUnitPrice * 100) * Math.max(0, ticketCount)) / 100;
   const { fullLabel } = formatEventDate(event.dateTime);
 
   function handleNumericChange(raw: string) {
@@ -168,10 +170,23 @@ export function BookEventDialog({
           </div>
 
           <div className="rounded-md border border-[#E4E4E7] bg-white p-4">
+            {hasDiscount && (
+              <div className="mb-1.5 flex items-center justify-between text-xs text-[#6B675D]">
+                <span>Original price</span>
+                <span className="font-mono tabular-nums">
+                  <span className="line-through">
+                    {formatCurrency(event.ticketPrice)}
+                  </span>{' '}
+                  <span className="font-semibold text-[#FF4D1C]">
+                    ({event.discountPercentage}% off)
+                  </span>
+                </span>
+              </div>
+            )}
             <div className="flex items-center justify-between text-sm text-[#575550]">
-              <span>Unit price</span>
+              <span>{hasDiscount ? 'Discounted unit price' : 'Unit price'}</span>
               <span className="font-mono tabular-nums">
-                {formatCurrency(event.ticketPrice)} ×{' '}
+                {formatCurrency(effectiveUnitPrice)} ×{' '}
                 {Math.max(0, ticketCount)}
               </span>
             </div>

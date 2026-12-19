@@ -14,6 +14,8 @@ const sampleEvent: EventItem = {
   category: 'conference',
   dateTime: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
   ticketPrice: 120,
+  discountPercentage: 0,
+  discountedPrice: 120,
   seatsAvailable: 40,
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),

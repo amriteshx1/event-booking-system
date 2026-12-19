@@ -13,7 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ApiError, type EventItem, eventsApi } from '@/lib/api';
-import { toDateTimeLocalValue } from '@/lib/utils';
+import { formatCurrency, toDateTimeLocalValue } from '@/lib/utils';
 
 const CATEGORY_PRESETS = ['concert', 'conference', 'sports', 'theatre'];
 
@@ -38,6 +38,7 @@ export function EventFormDialog({
   const [category, setCategory] = React.useState('concert');
   const [dateTime, setDateTime] = React.useState('');
   const [ticketPrice, setTicketPrice] = React.useState('');
+  const [discountPercentage, setDiscountPercentage] = React.useState('0');
   const [seatsAvailable, setSeatsAvailable] = React.useState('100');
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -52,6 +53,7 @@ export function EventFormDialog({
       setCategory(event.category);
       setDateTime(toDateTimeLocalValue(event.dateTime));
       setTicketPrice(event.ticketPrice.toFixed(2));
+      setDiscountPercentage(String(event.discountPercentage ?? 0));
     } else {
       setEventCode('');
       setName('');
@@ -61,6 +63,7 @@ export function EventFormDialog({
       nextWeek.setMinutes(0, 0, 0);
       setDateTime(toDateTimeLocalValue(nextWeek.toISOString()));
       setTicketPrice('50.00');
+      setDiscountPercentage('0');
       setSeatsAvailable('100');
     }
   }, [open, mode, event]);
@@ -72,6 +75,21 @@ export function EventFormDialog({
     const parsedPrice = Number(ticketPrice);
     if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
       setError('Ticket price must be a non-negative number.');
+      return;
+    }
+
+    const parsedDiscount =
+      discountPercentage.trim() === '' ? 0 : Number(discountPercentage);
+    if (
+      !Number.isFinite(parsedDiscount) ||
+      parsedDiscount < 0 ||
+      parsedDiscount > 100
+    ) {
+      setError('Discount percentage must be between 0 and 100.');
+      return;
+    }
+    if (Math.abs(parsedDiscount * 100 - Math.round(parsedDiscount * 100)) > 1e-6) {
+      setError('Discount percentage can have at most 2 decimal places.');
       return;
     }
 
@@ -99,6 +117,7 @@ export function EventFormDialog({
           category: category.trim(),
           dateTime: isoDateTime,
           ticketPrice: parsedPrice,
+          discountPercentage: parsedDiscount,
           seatsAvailable: parsedSeats,
         });
         toast.success(`Created event "${created.name}"`);
@@ -112,6 +131,7 @@ export function EventFormDialog({
           category: category.trim(),
           dateTime: isoDateTime,
           ticketPrice: parsedPrice,
+          discountPercentage: parsedDiscount,
         });
         toast.success(`Updated event "${updated.name}"`);
         onSaved(updated, 'edit');
@@ -233,31 +253,85 @@ export function EventFormDialog({
             </div>
           </div>
 
-          {mode === 'create' ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor={`${mode}-ev-seats`}>Initial seats available</Label>
+              <Label htmlFor={`${mode}-ev-discount`}>Discount (%)</Label>
               <Input
-                id={`${mode}-ev-seats`}
+                id={`${mode}-ev-discount`}
                 type="number"
                 min="0"
-                step="1"
-                value={seatsAvailable}
-                onChange={(e) => setSeatsAvailable(e.target.value)}
+                max="100"
+                step="0.01"
+                placeholder="0"
+                value={discountPercentage}
+                onChange={(e) => setDiscountPercentage(e.target.value)}
                 className="font-mono tabular-nums"
-                required
               />
             </div>
-          ) : (
-            event && (
-              <p className="rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-xs text-[#52525B] tabular-nums">
-                Current seats available:{' '}
-                <strong className="text-[#09090B]">
-                  {event.seatsAvailable}
-                </strong>
-                . To increase seat capacity, use the <strong>Add Seats</strong>{' '}
-                button.
+
+            {mode === 'create' ? (
+              <div className="space-y-1.5">
+                <Label htmlFor={`${mode}-ev-seats`}>
+                  Initial seats available
+                </Label>
+                <Input
+                  id={`${mode}-ev-seats`}
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={seatsAvailable}
+                  onChange={(e) => setSeatsAvailable(e.target.value)}
+                  className="font-mono tabular-nums"
+                  required
+                />
+              </div>
+            ) : (
+              <div className="flex items-end">
+                {Number(discountPercentage) > 0 &&
+                  Number(discountPercentage) <= 100 &&
+                  Number.isFinite(Number(ticketPrice)) && (
+                    <p className="w-full rounded-md border border-[#E4E4E7] bg-white px-3 py-2 font-mono text-xs text-[#52525B] tabular-nums">
+                      Final price:{' '}
+                      <strong className="text-[#111111]">
+                        {formatCurrency(
+                          Math.round(
+                            Number(ticketPrice) *
+                              (100 - Number(discountPercentage))
+                          ) / 100
+                        )}
+                      </strong>
+                    </p>
+                  )}
+              </div>
+            )}
+          </div>
+
+          {mode === 'create' &&
+            Number(discountPercentage) > 0 &&
+            Number(discountPercentage) <= 100 &&
+            Number.isFinite(Number(ticketPrice)) && (
+              <p className="rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2 font-mono text-xs text-[#52525B] tabular-nums">
+                Effective user price:{' '}
+                <strong className="text-[#111111]">
+                  {formatCurrency(
+                    Math.round(
+                      Number(ticketPrice) * (100 - Number(discountPercentage))
+                    ) / 100
+                  )}
+                </strong>{' '}
+                ({Number(discountPercentage)}% off)
               </p>
-            )
+            )}
+
+          {mode === 'edit' && event && (
+            <p className="rounded-md border border-[#E4E4E7] bg-white px-3.5 py-2.5 text-xs text-[#52525B] tabular-nums">
+              Current seats available:{' '}
+              <strong className="text-[#09090B]">
+                {event.seatsAvailable}
+              </strong>
+              . To increase seat capacity, use the <strong>Add Seats</strong>{' '}
+              button.
+            </p>
           )}
 
           <DialogFooter>

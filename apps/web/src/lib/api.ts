@@ -21,6 +21,8 @@ export interface EventItem {
   category: string;
   dateTime: string;
   ticketPrice: number;
+  discountPercentage: number;
+  discountedPrice: number;
   seatsAvailable: number;
   createdAt: string;
   updatedAt: string;
@@ -32,6 +34,8 @@ export interface BookingSummary {
   eventId: string;
   tickets: number;
   unitPrice: number;
+  discountPercentage: number;
+  discountedUnitPrice: number;
   totalPrice: number;
   status: BookingStatus;
   bookedAt: string;
@@ -75,6 +79,7 @@ export interface CreateEventPayload {
   category: string;
   dateTime: string;
   ticketPrice: number;
+  discountPercentage?: number;
   seatsAvailable: number;
 }
 
@@ -85,6 +90,7 @@ export interface UpdateEventPayload {
   category?: string;
   dateTime?: string;
   ticketPrice?: number;
+  discountPercentage?: number;
 }
 
 export class ApiError extends Error {

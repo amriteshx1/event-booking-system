@@ -212,8 +212,26 @@ export function AdminEventsPage() {
                           {fullLabel}
                         </td>
 
-                        <td className="whitespace-nowrap px-3 py-4 text-right font-mono font-semibold text-[#09090B] tabular-nums">
-                          {formatCurrency(event.ticketPrice)}
+                        <td className="whitespace-nowrap px-3 py-4 text-right font-mono tabular-nums">
+                          {event.discountPercentage > 0 ? (
+                            <div>
+                              <span className="font-semibold text-[#09090B]">
+                                {formatCurrency(event.discountedPrice)}
+                              </span>
+                              <div className="text-[11px] text-[#6B675D]">
+                                <span className="line-through">
+                                  {formatCurrency(event.ticketPrice)}
+                                </span>{' '}
+                                <span className="font-semibold text-[#FF4D1C]">
+                                  {event.discountPercentage}% off
+                                </span>
+                              </div>
+                            </div>
+                          ) : (
+                            <span className="font-semibold text-[#09090B]">
+                              {formatCurrency(event.ticketPrice)}
+                            </span>
+                          )}
                         </td>
 
                         <td className="whitespace-nowrap px-3 py-4 text-right tabular-nums">

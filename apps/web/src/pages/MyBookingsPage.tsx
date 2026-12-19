@@ -263,8 +263,20 @@ export function MyBookingsPage() {
                     <p className="font-mono text-xs text-[#575550] tabular-nums">
                       {booking.tickets}{' '}
                       {booking.tickets === 1 ? 'ticket' : 'tickets'} ×{' '}
-                      {formatCurrency(booking.unitPrice)}
+                      {formatCurrency(
+                        booking.discountedUnitPrice ?? booking.unitPrice
+                      )}
                     </p>
+                    {booking.discountPercentage > 0 && (
+                      <p className="mt-0.5 font-mono text-[11px] text-[#6B675D] tabular-nums">
+                        <span className="line-through">
+                          {formatCurrency(booking.unitPrice)}
+                        </span>{' '}
+                        <span className="font-semibold text-[#FF4D1C]">
+                          {booking.discountPercentage}% off
+                        </span>
+                      </p>
+                    )}
                     <p
                       className={cn(
                         'mt-0.5 font-mono text-xl font-semibold tabular-nums text-[#111111]',

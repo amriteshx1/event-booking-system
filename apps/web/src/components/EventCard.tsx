@@ -93,9 +93,25 @@ export function EventCard({ event, onBook }: EventCardProps) {
         )}
       >
         <p className="font-mono text-xs tabular-nums">{availability}</p>
-        <p className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[#111111]">
-          {formatCurrency(event.ticketPrice)}
-        </p>
+        {event.discountPercentage > 0 ? (
+          <div className="mt-0.5 space-y-0.5">
+            <p className="font-mono text-lg font-semibold tabular-nums text-[#111111]">
+              {formatCurrency(event.discountedPrice)}
+            </p>
+            <p className="font-mono text-[11px] tabular-nums text-[#6B675D]">
+              <span className="line-through">
+                {formatCurrency(event.ticketPrice)}
+              </span>{' '}
+              <span className="font-semibold text-[#FF4D1C]">
+                {event.discountPercentage}% off
+              </span>
+            </p>
+          </div>
+        ) : (
+          <p className="mt-0.5 font-mono text-lg font-semibold tabular-nums text-[#111111]">
+            {formatCurrency(event.ticketPrice)}
+          </p>
+        )}
       </div>
 
       <div className="col-start-2 md:col-start-auto">

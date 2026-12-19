@@ -17,6 +17,8 @@ function makeEvent(overrides: Partial<EventItem> = {}): EventItem {
     category: 'concert',
     dateTime: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
     ticketPrice: 19.99,
+    discountPercentage: 0,
+    discountedPrice: 19.99,
     seatsAvailable: 12,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -46,6 +48,35 @@ describe('Events Dashboard & Booking Components', () => {
 
     rerender(<EventCard event={makeEvent({ seatsAvailable: 5 })} onBook={onBook} />);
     expect(screen.getByRole('button', { name: /^book$/i })).toBeEnabled();
+  });
+
+  it('displays discounted price and calculates discounted total in BookEventDialog', async () => {
+    const discountedEvent = makeEvent({
+      ticketPrice: 100,
+      discountPercentage: 25.5,
+      discountedPrice: 74.5,
+      seatsAvailable: 10,
+    });
+
+    const { rerender } = render(
+      <EventCard event={discountedEvent} onBook={vi.fn()} />
+    );
+    expect(screen.getByText('$74.50')).toBeInTheDocument();
+    expect(screen.getByText('$100.00')).toBeInTheDocument();
+    expect(screen.getByText('25.5% off')).toBeInTheDocument();
+
+    const user = userEvent.setup();
+    rerender(
+      <BookEventDialog
+        event={discountedEvent}
+        open
+        onOpenChange={vi.fn()}
+        onBooked={vi.fn()}
+      />
+    );
+
+    await user.click(screen.getByRole('button', { name: /increase tickets/i }));
+    expect(screen.getByTestId('booking-total-price')).toHaveTextContent('$149.00');
   });
 
   it('calculates exact total price in BookEventDialog and submits booking', async () => {

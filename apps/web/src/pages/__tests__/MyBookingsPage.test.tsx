@@ -16,7 +16,9 @@ const fixtureBookings: BookingWithEvent[] = [
     eventId: 'ev-1',
     tickets: 2,
     unitPrice: 50,
-    totalPrice: 100,
+    discountPercentage: 10,
+    discountedUnitPrice: 45,
+    totalPrice: 90,
     status: 'confirmed',
     bookedAt: new Date().toISOString(),
     cancelledAt: null,
@@ -36,6 +38,8 @@ const fixtureBookings: BookingWithEvent[] = [
     eventId: 'ev-2',
     tickets: 1,
     unitPrice: 30,
+    discountPercentage: 0,
+    discountedUnitPrice: 30,
     totalPrice: 30,
     status: 'cancelled',
     bookedAt: new Date().toISOString(),
@@ -56,6 +60,8 @@ const fixtureBookings: BookingWithEvent[] = [
     eventId: 'ev-3',
     tickets: 3,
     unitPrice: 20,
+    discountPercentage: 0,
+    discountedUnitPrice: 20,
     totalPrice: 60,
     status: 'confirmed',
     bookedAt: pastIso,
@@ -123,6 +129,8 @@ describe('MyBookingsPage', () => {
     );
 
     expect(await screen.findByText('Upcoming Symphony')).toBeInTheDocument();
+    expect(screen.getByText('10% off')).toBeInTheDocument();
+    expect(screen.getByText('$90.00')).toBeInTheDocument();
     expect(screen.getByText('Cancelled Talk')).toBeInTheDocument();
     expect(screen.getByText('Started Match')).toBeInTheDocument();
 
