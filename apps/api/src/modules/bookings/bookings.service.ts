@@ -8,6 +8,7 @@ import {
 } from '@event-booking/db';
 import { AppError } from '../../errors/app-error.js';
 import {
+  applyPercentageDiscount,
   fromMoneyString,
   multiplyMoneyByInteger,
 } from '../../utils/money.js';
@@ -18,6 +19,8 @@ export interface SerializedBooking {
   eventId: string;
   tickets: number;
   unitPrice: number;
+  discountPercentage: number;
+  discountedUnitPrice: number;
   totalPrice: number;
   status: BookingStatus;
   bookedAt: string;
@@ -51,6 +54,8 @@ function serializeBooking(booking: Booking): SerializedBooking {
     eventId: booking.eventId,
     tickets: booking.tickets,
     unitPrice: fromMoneyString(booking.unitPrice),
+    discountPercentage: fromMoneyString(booking.discountPercentage),
+    discountedUnitPrice: fromMoneyString(booking.discountedUnitPrice),
     totalPrice: fromMoneyString(booking.totalPrice),
     status: booking.status,
     bookedAt: booking.bookedAt.toISOString(),
@@ -104,7 +109,11 @@ export class BookingsService {
         throw AppError.notFound('Event not found.', 'EVENT_NOT_FOUND');
       }
 
-      const totalPrice = multiplyMoneyByInteger(event.ticketPrice, tickets);
+      const discountedUnitPrice = applyPercentageDiscount(
+        event.ticketPrice,
+        event.discountPercentage
+      );
+      const totalPrice = multiplyMoneyByInteger(discountedUnitPrice, tickets);
 
       const [createdBooking] = await tx
         .insert(bookings)
@@ -113,6 +122,8 @@ export class BookingsService {
           eventId,
           tickets,
           unitPrice: event.ticketPrice,
+          discountPercentage: event.discountPercentage,
+          discountedUnitPrice,
           totalPrice,
           status: 'confirmed',
         })

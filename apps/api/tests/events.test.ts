@@ -78,6 +78,8 @@ describe('Events Core API (POST/GET /api/events)', () => {
         category: 'concert',
         dateTime: new Date(dateTime).toISOString(),
         ticketPrice: 49.99,
+        discountPercentage: 0,
+        discountedPrice: 49.99,
         seatsAvailable: 100,
         createdAt: expect.any(String),
         updatedAt: expect.any(String),

@@ -166,6 +166,7 @@ describe('Admin Event Operations (PUT/DELETE /api/events/:id, POST /add-seats)',
         eventId: event.id,
         tickets: 2,
         unitPrice: '50.00',
+        discountedUnitPrice: '50.00',
         totalPrice: '100.00',
         status: 'confirmed',
       });

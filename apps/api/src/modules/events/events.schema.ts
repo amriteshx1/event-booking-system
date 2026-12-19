@@ -17,6 +17,15 @@ const priceSchema = z
     message: 'ticketPrice can have at most 2 decimal places.',
   });
 
+const discountPercentageSchema = z
+  .number({ invalid_type_error: 'discountPercentage must be a number.' })
+  .finite('discountPercentage must be a finite number.')
+  .min(0, 'discountPercentage cannot be negative.')
+  .max(100, 'discountPercentage cannot exceed 100.')
+  .refine((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6, {
+    message: 'discountPercentage can have at most 2 decimal places.',
+  });
+
 export const createEventSchema = z.object({
   eventCode: z
     .string()
@@ -40,6 +49,7 @@ export const createEventSchema = z.object({
     .max(80, 'category must be at most 80 characters.'),
   dateTime: isoDateTimeSchema,
   ticketPrice: priceSchema,
+  discountPercentage: discountPercentageSchema.default(0),
   seatsAvailable: z
     .number({ invalid_type_error: 'seatsAvailable must be a number.' })
     .int('seatsAvailable must be a whole number.')
@@ -148,6 +158,7 @@ export const updateEventSchema = z
       .optional(),
     dateTime: isoDateTimeSchema.optional(),
     ticketPrice: priceSchema.optional(),
+    discountPercentage: discountPercentageSchema.optional(),
   })
   .strict('Unknown or disallowed field in update payload (use add-seats to modify seat capacity).')
   .refine((data) => Object.keys(data).length > 0, {

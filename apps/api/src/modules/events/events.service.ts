@@ -1,7 +1,11 @@
 import { and, asc, eq, gt, gte, ilike, lte, ne, type SQL, sql } from 'drizzle-orm';
 import { bookings, type Database, type Event, events } from '@event-booking/db';
 import { AppError } from '../../errors/app-error.js';
-import { fromMoneyString, toMoneyString } from '../../utils/money.js';
+import {
+  applyPercentageDiscount,
+  fromMoneyString,
+  toMoneyString,
+} from '../../utils/money.js';
 import type {
   CreateEventInput,
   SearchEventsQuery,
@@ -16,6 +20,8 @@ export interface SerializedEvent {
   category: string;
   dateTime: string;
   ticketPrice: number;
+  discountPercentage: number;
+  discountedPrice: number;
   seatsAvailable: number;
   createdAt: string;
   updatedAt: string;
@@ -30,6 +36,10 @@ export function serializeEvent(event: Event): SerializedEvent {
     category: event.category,
     dateTime: event.dateTime.toISOString(),
     ticketPrice: fromMoneyString(event.ticketPrice),
+    discountPercentage: fromMoneyString(event.discountPercentage),
+    discountedPrice: fromMoneyString(
+      applyPercentageDiscount(event.ticketPrice, event.discountPercentage)
+    ),
     seatsAvailable: event.seatsAvailable,
     createdAt: event.createdAt.toISOString(),
     updatedAt: event.updatedAt.toISOString(),
@@ -86,6 +96,7 @@ export class EventsService {
         category: input.category,
         dateTime: input.dateTime,
         ticketPrice: toMoneyString(input.ticketPrice),
+        discountPercentage: toMoneyString(input.discountPercentage),
         seatsAvailable: input.seatsAvailable,
       })
       .returning();
@@ -129,11 +140,16 @@ export class EventsService {
     if (query.endDate) {
       conditions.push(lte(events.dateTime, query.endDate));
     }
+    const effectivePriceExpr = sql`round(${events.ticketPrice} * (100 - ${events.discountPercentage}) / 100.0, 2)`;
     if (query.minPrice !== undefined) {
-      conditions.push(gte(events.ticketPrice, toMoneyString(query.minPrice)));
+      conditions.push(
+        sql`${effectivePriceExpr} >= ${toMoneyString(query.minPrice)}::numeric`
+      );
     }
     if (query.maxPrice !== undefined) {
-      conditions.push(lte(events.ticketPrice, toMoneyString(query.maxPrice)));
+      conditions.push(
+        sql`${effectivePriceExpr} <= ${toMoneyString(query.maxPrice)}::numeric`
+      );
     }
 
     const rows =
@@ -168,6 +184,9 @@ export class EventsService {
     if (input.dateTime !== undefined) updateValues.dateTime = input.dateTime;
     if (input.ticketPrice !== undefined) {
       updateValues.ticketPrice = toMoneyString(input.ticketPrice);
+    }
+    if (input.discountPercentage !== undefined) {
+      updateValues.discountPercentage = toMoneyString(input.discountPercentage);
     }
 
     const [updated] = await this.db
